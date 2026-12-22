@@ -84,8 +84,10 @@ button.slot:hover canvas{animation:hop .4s steps(3)}@keyframes hop{50%{transform
 .ta{border:12px solid;border-image:var(--f-slot) 16 fill/16px}
 textarea{display:block;width:100%;height:96px;border:0;background:transparent;color:inherit;font-size:12px;line-height:1.7;resize:none;outline-offset:8px}
 .cp{font-size:12px;white-space:nowrap}.cps{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}#pTab{display:contents}#cpA{order:2}#pTab[hidden]{display:none}@media(max-width:760px){.inf{flex-wrap:wrap}}
+#lang{position:fixed;z-index:22;top:8px;right:8px;display:flex;gap:4px;filter:drop-shadow(3px 4px 0 rgba(60,32,8,.3))}#lang .btn{font-size:12px;border-width:10px;padding:0 4px;line-height:16px}@media(max-width:1000px){#lang{z-index:16}}
+html[lang=ja] :is(body,button,.say,.lab,.start,#tip,#escSay):not([translate=no] *){font-family:"DotGothic16","Galmuri11",monospace}html[lang=ja] body{word-break:normal;line-break:strict}html:not([lang=ko]) .opt{overflow-wrap:anywhere}html[lang=en] .rows>div{grid-template-columns:72px 1fr}@media(min-width:761px){.cps{flex-wrap:nowrap;flex:none}}@media(min-width:1001px){.ov:not(.lb,.sy){padding-top:50px}.ov.peek .win{max-height:calc(100svh - 66px)}}
 .lb{z-index:30;background:rgba(60,32,8,.88);overflow:hidden}.lb figure{margin:0;border:16px solid;border-image:var(--f-scr) 16 fill/16px}
-.lb img{max-width:calc(100vw - 60px);max-height:calc(100svh - 60px)}
+.ov.lb{align-items:center}.lb{touch-action:pan-y pinch-zoom}.lb>.btn{position:absolute;top:50%;translate:0 -50%;z-index:1;min-height:56px}#lP{left:max(8px,calc(50vw - 640px))}#lN{right:max(8px,calc(50vw - 640px))}#lC{position:absolute;left:50%;bottom:26px;translate:-50% 0;background:#FFF9E3;padding:2px 10px;font-size:12px}.lb>[hidden]{display:none}.lb img{max-width:calc(100vw - 60px);max-height:calc(100svh - 60px)}
 .pf{width:min(330px,100%);margin:auto}.dc2{width:270px}.win>h2:has(.x){display:flex;justify-content:space-between;align-items:center}.win>h2 .x{margin:-4px 0}
 .dc2 .st{margin-bottom:12px}
 .pimg img{height:auto;max-height:min(300px,38svh)}#ver{display:flex;gap:4px;margin-top:6px}#ver[hidden]{display:none}#ver .btn{flex:1}@media(max-width:760px){#ver{order:2}}.mep{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}.mep b{grid-column:1/-1;font-size:14px}.mep .cp{padding-left:0;padding-right:0}
@@ -122,11 +124,11 @@ textarea{display:block;width:100%;height:96px;border:0;background:transparent;co
 .car{grid-template-columns:1fr 1fr;gap:8px}.car .wide{grid-column:1/3;grid-row:1;height:auto;aspect-ratio:1/1}.car .arr{grid-row:2;padding:0;justify-self:start}.car #rX{justify-self:end}.dots{margin:-42px 60px 6px}.dots button{padding:8px 2px}.car .more{display:none}.cap{max-width:86%}
 .sg{grid-template-columns:1fr;gap:12px}.th .slot{width:72px}}
 /* 기기 바깥 */
-#parcel,#nuts{position:fixed;left:0;top:0}.stage{position:relative}.bg-parcel,.bg-bubble{background:#C68C54}.bg-bubble .dev{pointer-events:none}.bg-bubble .dev button,.bg-bubble .lcd canvas{pointer-events:auto}.bg-bubble .stage{cursor:var(--c-paw);touch-action:none;user-select:none;-webkit-user-select:none}
+#parcel,#nuts{position:fixed;left:0;top:0}.stage{position:relative}body{background:#C68C54}
 #tip{position:fixed;z-index:14;display:none;pointer-events:none;border:12px solid;border-image:var(--f-say) 16 fill/16px;padding:0 4px;text-align:center;white-space:nowrap;filter:drop-shadow(3px 4px 0 rgba(60,32,8,.3))}#tip b{display:block;font-size:16px;line-height:20px}#tip span{display:block;font-size:12px;line-height:16px;color:#8D5A1E}
 #found{position:fixed;width:max-content;z-index:14;display:none;pointer-events:none;translate:-50% -100%;grid-template-columns:64px auto;gap:10px;align-items:center;border:12px solid;border-image:var(--f-say) 16 fill/16px;filter:drop-shadow(4px 5px 0 rgba(60,32,8,.3));max-width:min(340px,94vw)}#found canvas{width:64px;height:64px}#found b,#found span,#found em{display:block;font-style:normal;font-size:12px;line-height:18px}#found b{font-size:16px;line-height:24px}#found em{color:#A8402E}
 #gT{font-size:12px;line-height:1.6}#gT>b{font-size:16px;display:block}.lt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 2px;margin:8px 0;text-align:center;line-height:1.3}.lt canvas{width:48px;height:48px;margin:auto}#gR{width:100%}#gR[hidden]{display:none}
-.bg-parcel .dev{pointer-events:none}.bg-parcel .dev button,.bg-parcel .lcd canvas{pointer-events:auto}.bg-parcel .stage{cursor:var(--c-paw);touch-action:none;user-select:none;-webkit-user-select:none}
+.dev{pointer-events:none}.dev button,.lcd canvas{pointer-events:auto}.stage{cursor:var(--c-paw);touch-action:none;user-select:none;-webkit-user-select:none}
 #wall{position:fixed;left:0;top:0;z-index:12;pointer-events:none}#nestB,#nestF{position:absolute;left:-72px;pointer-events:none}#nestB{top:-24px;width:640px;height:800px}#nestF{top:0;width:640px;height:760px}
 #lid{position:fixed;inset:0;z-index:15;overflow:hidden}#fL,#fR{position:absolute;top:0}#fL{right:50%;transform-origin:0 50%}#fR{left:50%;transform-origin:100% 50%}
 .tape{position:absolute;left:50%;top:-20px;bottom:-20px;width:112px;margin-left:-56px;background:repeating-linear-gradient(0deg,transparent 0 72px,rgba(232,137,15,.28) 72px 80px),#FFE9A8;opacity:.93;box-shadow:inset 8px 0 0 rgba(255,255,255,.5),inset -4px 0 0 rgba(150,95,30,.35),0 0 0 4px rgba(122,66,16,.35)}
@@ -137,9 +139,6 @@ body:has(#lid) .start{visibility:hidden}@media(max-width:700px){.tape{width:72px
 #lid:hover .inv{transform:translate(-50%,-52%) rotate(-1deg)}
 #lid.off{pointer-events:none}#lid.off .inv,#lid.off .tape{animation:peel .5s steps(7) forwards}@keyframes peel{to{transform:translate(-20%,-140vh) rotate(24deg)}}
 #lid.off #fL,#lid.off #fR{animation:flap .55s .35s steps(9) forwards}@keyframes flap{to{transform:scaleX(0)}}
-.dev>.paw{position:absolute;top:376px;width:240px;height:680px;pointer-events:none;transition:translate .08s}.dev>.paw.l{left:-96px}.dev>.paw.r{right:-96px}
-.dev.sqL .paw.l{translate:6px -4px}.dev.sqR .paw.r{translate:-6px -4px}
-.bg-paw .dev{animation:hold 2.6s steps(2) infinite}@keyframes hold{50%{transform:translateY(4px)}}
 #esc{position:fixed;left:0;top:0;z-index:9;display:none;touch-action:manipulation}#escSay{position:fixed;z-index:10;font-size:16px}
 /* 마우스 커서: 화살표 / 앞발 / 쓰다듬는 손 */
 html,body,.ov{cursor:var(--c-arrow)}button,a,.lb,.lb *,.lcd canvas,.start,#esc,input[type=range]{cursor:var(--c-paw)}.por.no{cursor:var(--c-arrow)}.lcd canvas.pat{cursor:var(--c-pat)}textarea{cursor:text}
@@ -148,9 +147,9 @@ html,body,.ov{cursor:var(--c-arrow)}button,a,.lb,.lb *,.lcd canvas,.start,#esc,i
 <canvas id="parcel" aria-hidden="true"></canvas>
 <canvas id="nuts" aria-hidden="true"></canvas>
 <main class="stage">
- <div class="dev" id="dev"><canvas id="nestB" width="160" height="200"></canvas><canvas class="paw l" id="pawL" width="60" height="170"></canvas><canvas class="paw r" id="pawR" width="60" height="170"></canvas><canvas id="shell" width="125" height="165"></canvas><h1>AFTERIMAGE</h1>
+ <div class="dev" id="dev"><canvas id="nestB" width="160" height="200"></canvas><canvas id="shell" width="125" height="165"></canvas><h1>AFTERIMAGE</h1>
   <div class="lcd"><canvas id="cv" width="88" height="80" role="img" aria-label="넥타이 맨 골든햄스터. 누르면 반응해요"></canvas><div class="say" id="say" aria-live="polite"></div><div class="lab" id="lab"></div><div class="res" id="res" role="status"><b id="rT"></b><span id="rR"></span><small id="rB"></small><div><button class="btn" id="rA">한 번 더</button><button class="btn" id="rQ">그만하기</button></div></div><button class="start" id="start"><span>눌러서 깨우기</span></button></div>
-  <canvas class="paw l f" id="finL" width="60" height="170"></canvas><canvas class="paw r f" id="finR" width="60" height="170"></canvas><button class="snd" id="snd" aria-label="음악 켜고 끄기" aria-pressed="false"><canvas width="9" height="8"></canvas></button><button class="k" id="kA" aria-label="메뉴 고르기"></button><button class="k" id="kB" aria-label="확인"></button><button class="k" id="kC" aria-label="그만하기"></button><canvas id="nestF" width="160" height="190"></canvas>
+  <button class="snd" id="snd" aria-label="음악 켜고 끄기" aria-pressed="false"><canvas width="9" height="8"></canvas></button><button class="k" id="kA" aria-label="메뉴 고르기"></button><button class="k" id="kB" aria-label="확인"></button><button class="k" id="kC" aria-label="그만하기"></button><canvas id="nestF" width="160" height="190"></canvas>
  </div>
 </main>
 <canvas id="wall" aria-hidden="true"></canvas>
@@ -186,7 +185,8 @@ html,body,.ov{cursor:var(--c-arrow)}button,a,.lb,.lb *,.lcd canvas,.start,#esc,i
 <div class="ov sy" id="sy" role="dialog" aria-modal="true" aria-labelledby="sT"><section class="win sys" id="sys"><h2 id="sBar"><span id="sT"></span><button class="btn x" id="sX">닫기</button></h2>
  <div class="sg"><div><button class="wide" id="sW" aria-label="그림 크게 보기"><img class="bk" alt="" aria-hidden="true"><img class="fr" alt=""><canvas width="96" height="60"></canvas><span class="more">크게 보기</span></button><div class="th" id="sH"></div></div>
  <div class="pp" id="sP"></div></div></section></div>
-<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="그림 크게 보기" tabindex="-1"><figure><img id="lI" alt=""></figure></div>
+<div id="lang" role="group" aria-label="Language" translate="no"><button class="btn" data-lang="ko" lang="ko">한국어</button><button class="btn" data-lang="ja" lang="ja">日本語</button><button class="btn" data-lang="en" lang="en">English</button></div>
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="그림 크게 보기" tabindex="-1"><button class="btn arr" id="lP" aria-label="이전 그림" hidden>◀</button><figure><img id="lI" alt=""></figure><button class="btn arr" id="lN" aria-label="다음 그림" hidden>▶</button><span id="lC" hidden></span></div>
 <script>
 /* ───────── 캐릭터 목록 ─────────
    새 캐릭터는 { } 한 덩어리를 복사해서 추가하세요. 도감 칸은 자동으로 늘어나요.
@@ -312,46 +312,66 @@ const DATA = [
     "added": ""
   }
 ];
-/* 기기 바깥: 'parcel' 땅콩 완충재 / 'bubble' 뽁뽁이 / 'paw' 햄스터 앞발 / 'none' 아무것도 없이 */
-const BG = 'parcel';
 /* ───────── 관계캐 (페어) 목록 ─────────
    { } 한 덩어리가 한 페이지예요. 복사해서 늘리면 아래 점도 자동으로 늘어나요. 비워둔 항목은 화면에 안 나와요. info 줄바꿈은 \n */
 const RELS = [
   {
-    title: "페어 1",        // 페어 이름
-    relation: "",            // 관계 한마디
-    image: "",               // 넘겨보는 화면에 크게 나오는 페어 그림 주소
-    images: ["", "", ""],    // 창 안에서 더 보여줄 페어 그림 주소 (쉼표로 계속 추가)
-    me:  { name: "내 캐릭터", image: "", info: "" },
-    you: { name: "상대 캐릭터", image: "", info: "", owner: "", link: "" },
-    added: ""                // 올린 날짜 (NEW 표시)
+    title: "혜성x지찬",        // 페어 이름
+    relation: "페어",            // 이름 아래 작은 글씨
+    image: "https://i.imgur.com/NzZIeDb.png",   // 넘겨보는 화면에 크게 나오는 대표 그림
+    images: [                 // 창 안에서 더 보여줄 그림 (쉼표로 계속 추가)
+      "https://i.imgur.com/MsP6aga.png",
+      "https://i.imgur.com/87ZdFcb.jpeg",
+      "https://i.imgur.com/oUkPXeE.jpeg",
+      "https://i.imgur.com/CYfgLII.png",
+      "https://i.imgur.com/WUdU2X2.png"
+    ],
+    me:  { name: "백혜성", image: "https://i.imgur.com/3osavq4.png", info: "종족  인간\n나이  26\n키  181cm" },
+    you: { name: "우지찬", image: "https://i.imgur.com/DZ7EoID.png", info: "종족  인간\n나이  38\n키  177cm", owner: "@_4_oo_4_", link: "https://x.com/_4_oo_4_" },
+    added: "2026-12-22"       // 올린 날짜 (NEW 표시)
   },
   {
-    title: "페어 2",        // 페어 이름
-    relation: "",            // 관계 한마디
-    image: "",               // 넘겨보는 화면에 크게 나오는 페어 그림 주소
-    images: ["", "", ""],    // 창 안에서 더 보여줄 페어 그림 주소 (쉼표로 계속 추가)
-    me:  { name: "내 캐릭터", image: "", info: "" },
-    you: { name: "상대 캐릭터", image: "", info: "", owner: "", link: "" },
-    added: ""                // 올린 날짜 (NEW 표시)
+    title: "매그x론디",        // 페어 이름
+    relation: "페어",            // 이름 아래 작은 글씨
+    image: "https://i.imgur.com/nHgjJvm.jpeg",   // 넘겨보는 화면에 크게 나오는 대표 그림
+    images: [                 // 창 안에서 더 보여줄 그림 (쉼표로 계속 추가)
+      "https://i.imgur.com/3vQPISr.png",
+      "https://i.imgur.com/EKDffV7.jpeg",
+      "https://i.imgur.com/ZTj9yAU.png",
+      "https://i.imgur.com/ZkuN9W2.jpeg"
+    ],
+    me:  { name: "블론디", image: "https://i.imgur.com/D0cyRyI.png", info: "종족  인어\n나이  불명\n키  꼬리 포함 190cm" },
+    you: { name: "매그너스 MAGNUS", image: "https://i.imgur.com/1AUqPCV.png", info: "종족  인간\n나이  43\n키  194cm", owner: "@_4_oo_4_", link: "https://x.com/_4_oo_4_" },
+    added: "2026-12-22"       // 올린 날짜 (NEW 표시)
   },
   {
-    title: "페어 3",        // 페어 이름
-    relation: "",            // 관계 한마디
-    image: "",               // 넘겨보는 화면에 크게 나오는 페어 그림 주소
-    images: ["", "", ""],    // 창 안에서 더 보여줄 페어 그림 주소 (쉼표로 계속 추가)
-    me:  { name: "내 캐릭터", image: "", info: "" },
-    you: { name: "상대 캐릭터", image: "", info: "", owner: "", link: "" },
-    added: ""                // 올린 날짜 (NEW 표시)
+    title: "사일x노엘",        // 페어 이름
+    relation: "페어",            // 이름 아래 작은 글씨
+    image: "https://i.imgur.com/sXHLrmW.jpeg",   // 넘겨보는 화면에 크게 나오는 대표 그림
+    images: [                 // 창 안에서 더 보여줄 그림 (쉼표로 계속 추가)
+      "https://i.imgur.com/DUfdw2S.jpeg",
+      "https://i.imgur.com/qFQfk1P.jpeg",
+      "https://i.imgur.com/H6Lxg5m.png"
+    ],
+    me:  { name: "노엘 윈터 (Noel Winter)", image: "https://i.imgur.com/pXdhLit.png", info: "종족  뱀파이어\n나이  23\n키  167cm" },
+    you: { name: "사일리스 크롤리 (Silas Crowley)", image: "https://i.imgur.com/6Qojw1E.png", info: "종족  뱀파이어\n나이  불명\n키  195cm", owner: "@pk01ccc", link: "https://x.com/pk01ccc" },
+    added: "2026-12-22"       // 올린 날짜 (NEW 표시)
   },
   {
-    title: "페어 4",        // 페어 이름
-    relation: "",            // 관계 한마디
-    image: "",               // 넘겨보는 화면에 크게 나오는 페어 그림 주소
-    images: ["", "", ""],    // 창 안에서 더 보여줄 페어 그림 주소 (쉼표로 계속 추가)
-    me:  { name: "내 캐릭터", image: "", info: "" },
-    you: { name: "상대 캐릭터", image: "", info: "", owner: "", link: "" },
-    added: ""                // 올린 날짜 (NEW 표시)
+    title: "사쿠겐x렌야",        // 페어 이름
+    relation: "페어",            // 이름 아래 작은 글씨
+    image: "https://i.imgur.com/HgiEWfJ.png",   // 넘겨보는 화면에 크게 나오는 대표 그림
+    images: [                 // 창 안에서 더 보여줄 그림 (쉼표로 계속 추가)
+      "https://i.imgur.com/wqDksIt.png",
+      "https://i.imgur.com/h8w5Q7B.png",
+      "https://i.imgur.com/ZFM0sX0.png",
+      "https://i.imgur.com/CINkb9V.png",
+      "https://i.imgur.com/vqfQ0wT.png",
+      "https://i.imgur.com/Om7OsXs.png"
+    ],
+    me:  { name: "렌야 (煉夜)", image: "https://i.imgur.com/IPpERtZ.png", info: "종족  용인\n나이  불명\n키  불명" },
+    you: { name: "사쿠겐 (朔玄)", image: "https://i.imgur.com/1tL4mJR.png", info: "종족  용인\n나이  불명\n키  불명", owner: "@sev3kp", link: "https://x.com/sev3kp" },
+    added: "2026-12-22"       // 올린 날짜 (NEW 표시)
   }
 ];
 /* ───────── 햄스터 대사 (마음대로 바꿔도 돼요) ───────── */
@@ -367,7 +387,318 @@ const LINES = {
   sleep: ['쿨쿨','음냐 해씨...'], late: ['헉 지각이다!!'], hungry: ['배고파요...'],
   rain: ['우산 챙겼지롱','정장 다 젖겠네'], thunder: ['으악!!','무서워요'], snow: ['에취!','꽁꽁 춥다'], petal: ['벚꽃 보러 반차','봄이네요'], beach: ['휴가다!!','찾지 마세요'], dance: ['둠칫','두둠칫','회식 댄스']
 };
-const inBox = BG === 'parcel' || BG === 'bubble';
+/* ───────── 번역 목록: "한국어": ["日本語", "English"] ─────────
+   새 캐릭터를 넣으면 이름도 여기에 한 줄 추가하세요 (안 넣으면 한국어 이름 그대로 나와요) */
+const TR = {
+  "까만 넥타이": ["黒ネクタイ", "Black tie"],
+  "빨간 넥타이": ["赤ネクタイ", "Red tie"],
+  "파란 넥타이": ["青ネクタイ", "Blue tie"],
+  "땡땡이": ["水玉", "Polka dots"],
+  "나비넥타이": ["蝶ネクタイ", "Bow tie"],
+  "사원증": ["社員証", "Staff ID"],
+  "목도리": ["マフラー", "Scarf"],
+  "없음": ["なし", "None"],
+  "황금 넥타이": ["金のネクタイ", "Golden tie"],
+  "산타 모자": ["サンタ帽", "Santa hat"],
+  "왕관": ["王冠", "Crown"],
+  "해바라기": ["ひまわり", "Flower"],
+  "고깔모자": ["とんがり帽", "Party hat"],
+  "안전모": ["ヘルメット", "Hard hat"],
+  "뿔테 안경": ["黒ぶち", "Thick frames"],
+  "동글 안경": ["丸メガネ", "Round frames"],
+  "선글라스": ["サングラス", "Shades"],
+  "까만 정장": ["黒スーツ", "Black suit"],
+  "노란 후드": ["黄パーカー", "Yellow hoodie"],
+  "줄무늬 티": ["しましまT", "Striped tee"],
+  "산타 옷": ["サンタ服", "Santa suit"],
+  "잠옷": ["パジャマ", "Pajamas"],
+  "밥 주기": ["ごはん", "Feed"],
+  "놀기": ["あそぶ", "Play"],
+  "일 시키기": ["おしごと", "Work"],
+  "춤추기": ["ダンス", "Dance"],
+  "재우기": ["おやすみ", "Sleep"],
+  "꾸미기": ["もようがえ", "Dress up"],
+  "프로필": ["プロフィール", "Profile"],
+  "캐릭터 도감": ["キャラ図鑑", "Characters"],
+  "맑음": ["はれ", "Sunny"],
+  "구름": ["くもり", "Cloudy"],
+  "비": ["あめ", "Rain"],
+  "천둥": ["かみなり", "Storm"],
+  "눈": ["ゆき", "Snow"],
+  "벚꽃": ["さくら", "Petals"],
+  "햄찌 방": ["ハムの部屋", "Ham's room"],
+  "사무실": ["オフィス", "Office"],
+  "해바라기밭": ["ひまわり畑", "Field"],
+  "바닷가": ["うみべ", "Beach"],
+  "퇴근길": ["帰り道", "Way home"],
+  "자동": ["自動", "Auto"],
+  "낮": ["昼", "Day"],
+  "노을": ["夕方", "Dusk"],
+  "밤": ["夜", "Night"],
+  "출근했습니다": ["出社しました", "Clocked in!"],
+  "집에 가자": ["おうち帰ろ", "Let's go home"],
+  "해씨가 가득해!": ["タネがいっぱい！", "Seeds everywhere!"],
+  "집이 최고야": ["おうちが一番", "Home sweet home"],
+  "구름이 폭신해": ["雲がふわふわ", "Fluffy clouds"],
+  "날씨 좋다!": ["いい天気！", "What a nice day!"],
+  "화면을 톡톡!": ["画面を連打！", "Tap tap tap!"],
+  "으아아악!!": ["うわあああ!!", "Aaaaah!!"],
+  "운동 끝!": ["運動おわり！", "Workout done!"],
+  "세상이 돈다...": ["世界が回る…", "So dizzy..."],
+  "인턴": ["インターン", "Intern"],
+  "사원": ["平社員", "Staff"],
+  "대리": ["主任", "Supervisor"],
+  "과장": ["課長", "Manager"],
+  "부장": ["部長", "Director"],
+  "사장": ["社長", "CEO"],
+  "해씨만 받아요!": ["タネだけキャッチ！", "Seeds only!"],
+  "야근이라니!": ["残業なんて！", "Not overtime!"],
+  "최고 기록이에요!": ["新記録です！", "New record!"],
+  "헤헤": ["えへへ", "Hehe"],
+  "산책 다녀올게요": ["おさんぽ行ってきます", "Off for a walk"],
+  "들켰다!!": ["バレた!!", "Busted!!"],
+  "앗 잡혔다": ["あっ、つかまった", "Oops, caught"],
+  "화장실 가던 길인데요": ["トイレ行くとこでした", "I was going to the restroom"],
+  "바깥 공기 좋다": ["外の空気おいしい", "Ah, fresh air"],
+  "편의점 갈까": ["コンビニ行こうかな", "Maybe a snack run?"],
+  "여긴 어디지": ["ここどこだろ", "Where am I?"],
+  "아무도 못 봤지?": ["誰も見てないよね？", "Nobody saw me, right?"],
+  "해씨 어디 없나": ["タネ落ちてないかな", "Any seeds around?"],
+  "안 나갔는데요?!": ["出てませんけど?!", "I never left!"],
+  "산책 끝!": ["さんぽ終わり！", "Walk's over!"],
+  "흥!": ["ふん！", "Hmph!"],
+  "햄꿈 꿔...": ["ハムい夢見てね…", "Hammy dreams..."],
+  "나 먼저 잔다...": ["お先に寝るね…", "I'm off to bed..."],
+  "개운하다!": ["すっきり！", "So refreshed!"],
+  "햄대리 출근송": ["ハム主任の出勤ソング", "Mr. Ham Goes to Work"],
+  "해바라기 산책": ["ひまわりさんぽ", "Sunflower Stroll"],
+  "칼퇴 대작전": ["定時退社大作戦", "Operation: Out by Six"],
+  "멈춤": ["停止", "Pause"],
+  "재생": ["再生", "Play"],
+  "둘 다 복사": ["両方コピー", "Copy both"],
+  "복장 복사": ["服装コピー", "Copy outfit"],
+  "외형 복사": ["外見コピー", "Copy looks"],
+  "프롬프트 복사": ["プロンプトをコピー", "Copy prompt"],
+  "복사했어요!": ["コピー完了！", "Copied!"],
+  "직접 선택해 주세요": ["選択してコピーしてね", "Select it manually"],
+  "오너": ["オーナー", "Owner"],
+  "내 페어": ["うちの子", "My character"],
+  "상대 페어": ["お相手", "Partner"],
+  "아직 안 잤어요?": ["まだ起きてたの？", "Still up?"],
+  "불금이다!!": ["花金だ!!", "It's Friday!!"],
+  "좋은 아침입니다!": ["おはようございます！", "Good morning!"],
+  "어서 오세요!": ["いらっしゃいませ！", "Welcome!"],
+  "좋은 저녁이에요!": ["こんばんは！", "Good evening!"],
+  "버튼을 눌러봐요": ["ボタンを押してみて", "Try the buttons"],
+  "어울려요?": ["似合う？", "Does it suit me?"],
+  "새 옷이다!": ["新しい服だ！", "New outfit!"],
+  "거울 볼래": ["鏡見たい", "Where's a mirror?"],
+  "멋지죠?": ["かっこいいでしょ？", "Looking sharp, huh?"],
+  "운동할까?": ["運動しよっかな", "Time for a workout?"],
+  "황금 해씨": ["金のタネ", "Golden seed"],
+  "한 알에 백만 해씨래요": ["一粒で百万タネの価値だって", "Worth a million regular seeds"],
+  "예비로 챙겨둔 거예요": ["予備に取っておいたやつです", "A spare, just in case"],
+  "이거 없어서 출근 못 할 뻔!": ["これがなくて出社できないとこだった！", "Almost couldn't get into the office!"],
+  "월급봉투": ["給料袋", "Pay envelope"],
+  "벌써 텅 비었네요": ["もう空っぽですね", "Empty already"],
+  "식은 커피": ["冷めたコーヒー", "Cold coffee"],
+  "식었지만 마실 수 있어요": ["冷めてるけど飲めます", "Cold, but still drinkable"],
+  "사직서": ["退職届", "Resignation letter"],
+  "못 본 걸로 해주세요": ["見なかったことにしてください", "You didn't see this"],
+  "작은 편지": ["小さな手紙", "Little letter"],
+  "\"와줘서 고마워요!\"라고 적혀 있어요": ["「来てくれてありがとう！」と書いてあります", "It says \"Thanks for coming!\""],
+  "알람 시계": ["目覚まし時計", "Alarm clock"],
+  "그래서 지각했구나": ["だから遅刻したのか", "So that's why he was late"],
+  "어 저거 뭐지?": ["あれ、なんだろ？", "Huh, what's that?"],
+  "뭔가 나왔다!": ["なんか出てきた！", "Something popped up!"],
+  "저거 내 건데!": ["それ僕のだ！", "Hey, that's mine!"],
+  "다 찾았어요! 옷장에 황금 넥타이가 생겼어요": ["コンプリート！クローゼットに金のネクタイが追加されました", "You found them all! A golden tie is now in the closet"],
+  "전부 찾았다!!": ["全部見つけた!!", "Found them all!!"],
+  "찾았다!": ["見つけた！", "Found it!"],
+  "해씨를 한 알 줘요": ["タネを一粒あげます", "Give him a seed"],
+  "해씨 받기, 쳇바퀴, 보물찾기": ["タネキャッチ、回し車、宝さがし", "Seed Catch, wheel, treasure hunt"],
+  "보고서를 맡겨요": ["報告書をお願いします", "Hand him a report"],
+  "음악에 맞춰 둠칫둠칫": ["音楽に合わせてノリノリ", "Groove to the music"],
+  "모자 쓰고 쿨쿨 자요": ["ナイトキャップですやすや", "Nightcap on, lights out"],
+  "배경, 날씨, 옷장, 음악": ["背景、天気、服、音楽", "Backdrop, weather, closet, music"],
+  "터스햄 소개와 연락처": ["タスハムの紹介と連絡先", "About Tersham, and contact"],
+  "캐릭터 그림, 프롬프트, 관계캐": ["キャラの絵、プロンプト、ペア", "Art, prompts, and pairs"],
+  "고르기": ["選ぶ", "Select"],
+  "다음 메뉴로 넘어가요": ["次のメニューへ進みます", "Move to the next menu"],
+  "확인": ["決定", "OK"],
+  "고른 메뉴를 실행해요": ["選んだメニューを開きます", "Open the selected menu"],
+  "닫기": ["閉じる", "Close"],
+  "메뉴를 닫거나 하던 일을 멈춰요": ["メニューを閉じるか、今の動作を止めます", "Close the menu or stop what he's doing"],
+  "음악": ["音楽", "Music"],
+  "켜고 끌 수 있어요": ["オン・オフできます", "Turn it on or off"],
+  "왼쪽": ["左", "Left"],
+  "햄대리를 왼쪽으로 옮겨요": ["ハム主任を左へ動かします", "Move Mr. Ham left"],
+  "오른쪽": ["右", "Right"],
+  "햄대리를 오른쪽으로 옮겨요": ["ハム主任を右へ動かします", "Move Mr. Ham right"],
+  "퇴근하고 싶다": ["もう帰りたい", "I wanna go home"],
+  "점심 뭐 먹지": ["お昼なに食べよ", "What's for lunch?"],
+  "월급날 언제지": ["給料日いつだっけ", "When's payday?"],
+  "넥타이 삐뚤어?": ["ネクタイ曲がってる？", "Is my tie crooked?"],
+  "해씨 땡긴다": ["タネ食べたいな", "Craving seeds"],
+  "회의 싫어요": ["会議きらい", "I hate meetings"],
+  "오늘도 출근 완료": ["今日も出社完了", "Made it to work again"],
+  "커피 수혈 필요": ["コーヒー補給しなきゃ", "Need coffee, stat"],
+  "좋아요!": ["いいね！", "I like it!"],
+  "한 번 더!": ["もう一回！", "Again!"],
+  "칭찬 감사합니다": ["お褒めいただき光栄です", "Thank you, thank you"],
+  "실적 올랐다!": ["業績アップ！", "Numbers are up!"],
+  "사랑합니다 고객님": ["お客様、大好きです", "We love our customers"],
+  "평생 충성!": ["一生ついていきます！", "Loyal for life!"],
+  "두근두근": ["ドキドキ", "Ba-dump, ba-dump"],
+  "반려합니다!": ["却下します！", "Request denied!"],
+  "그만 만져요!": ["もう触らないで！", "Stop poking me!"],
+  "사직서 냅니다": ["退職届出します", "I quit!"],
+  "냠냠": ["もぐもぐ", "Nom nom"],
+  "역시 해씨야": ["やっぱりタネだね", "Seeds never let me down"],
+  "볼주머니 빵빵": ["ほっぺパンパン", "Cheeks are full"],
+  "더는 못 넣어요": ["もう入りません", "No more room!"],
+  "타닥타닥": ["カタカタ", "Tap tap tap"],
+  "보고서 쓰는 중": ["報告書作成中", "Writing a report"],
+  "칼퇴다!!": ["定時退社だ!!", "Out on time!!"],
+  "결재 완료!": ["承認されました！", "Approved!"],
+  "야근 확정...": ["残業確定…", "Overtime it is..."],
+  "살려주세요": ["助けてください", "Send help"],
+  "왜 아직 안 자요?": ["なんで寝ないの？", "Why are you still up?"],
+  "얼른 자자": ["早く寝よ", "Let's get some sleep"],
+  "햄꿈 꿔요": ["ハムい夢見てね", "Hammy dreams"],
+  "폰 내려놓기!": ["スマホ置いて！", "Phone down!"],
+  "눈이 감겨요...": ["まぶたが重い…", "Can't keep my eyes open"],
+  "내일 출근 안 해요?": ["明日仕事じゃないの？", "No work tomorrow?"],
+  "불 끌까요?": ["電気消す？", "Lights off?"],
+  "딱 5분만 놀고 자기": ["あと5分だけだよ", "Five more minutes, then bed"],
+  "자야 키 커요": ["寝る子は育つよ", "Sleep helps you grow"],
+  "불금인데 뭐 해요?": ["花金だけど何する？", "Any Friday plans?"],
+  "치킨 시킬까?": ["チキン頼む？", "Order fried chicken?"],
+  "내일 늦잠 잔다!": ["明日は寝坊する！", "Sleeping in tomorrow!"],
+  "오늘은 야근 없다": ["今日は残業なし", "No overtime today"],
+  "쿨쿨": ["すやすや", "Zzz"],
+  "음냐 해씨...": ["むにゃ、タネ…", "Mmm... seeds..."],
+  "헉 지각이다!!": ["やばい遅刻だ!!", "Oh no, I'm late!!"],
+  "배고파요...": ["おなかすいた…", "So hungry..."],
+  "우산 챙겼지롱": ["傘持ってきたもんね", "Brought my umbrella!"],
+  "정장 다 젖겠네": ["スーツ濡れちゃう", "There goes my suit"],
+  "으악!!": ["ぎゃっ!!", "Eek!!"],
+  "무서워요": ["こわいよ", "I'm scared"],
+  "에취!": ["へくちっ！", "Achoo!"],
+  "꽁꽁 춥다": ["さむさむ", "Brrr"],
+  "벚꽃 보러 반차": ["お花見で半休", "Half day for cherry blossoms"],
+  "봄이네요": ["春ですね", "Spring is here"],
+  "휴가다!!": ["休暇だ!!", "Vacation!!"],
+  "찾지 마세요": ["探さないでください", "Don't look for me"],
+  "둠칫": ["ズンチャ", "Boots"],
+  "두둠칫": ["ズズンチャ", "and cats"],
+  "회식 댄스": ["飲み会ダンス", "Office party moves"],
+  "넥타이 맨 골든햄스터. 누르면 반응해요": ["ネクタイをしたゴールデンハムスター。押すと反応します", "A golden hamster in a necktie. Tap for a reaction"],
+  "한 번 더": ["もう一回", "Again"],
+  "그만하기": ["やめる", "Quit"],
+  "눌러서 깨우기": ["押して起こす", "Tap to wake"],
+  "음악 켜고 끄기": ["音楽オン・オフ", "Toggle music"],
+  "메뉴 고르기": ["メニューを選ぶ", "Choose a menu"],
+  "택배 상자 뜯기": ["荷物を開ける", "Open the parcel"],
+  "햄스터 택배": ["ハムスター便", "Hamster Express"],
+  "받는 분": ["お届け先", "To"],
+  "방문자님": ["ご訪問者様", "You, our visitor"],
+  "보내는 분": ["ご依頼主", "From"],
+  "터스햄": ["タスハム", "Tersham"],
+  "내용물": ["品名", "Contents"],
+  "햄대리 1마리": ["ハム主任 1匹", "Mr. Ham x1"],
+  "주의사항": ["ご注意", "Handling"],
+  "해씨를 주세요": ["タネをください", "Feed seeds"],
+  "눌러서 뜯기": ["押して開ける", "Tap to open"],
+  "탈출한 햄스터 잡기": ["脱走ハムスターをつかまえる", "Catch the runaway hamster"],
+  "터스햄 프로필 이미지": ["タスハムのプロフィール画像", "Tersham's profile picture"],
+  "성인": ["成人済み", "Adult"],
+  "활동": ["活動", "I do"],
+  "프롬, 짤뽑, 제작 위주": ["プロンプト・画像生成・キャラ制作が中心", "Prompts, image gens, bot making"],
+  "플랫폼": ["活動場所", "Platforms"],
+  "블룸 · 팅글 · 위프 활동중": ["Bloom · Tingle · WHIF で活動中", "Bloom · Tingle · WHIF"],
+  "싫어요": ["お断り", "DNI"],
+  "미성년자 · 저격트 · 우울트": ["未成年・晒しツイート・病みツイート", "Minors · Callout tweets · Vent tweets"],
+  "연락처": ["連絡先", "Contact"],
+  "궁금한점이나 문제가 있다면 트위터 디엠으로 연락 주세요!": ["ご質問や問題があれば、TwitterのDMへお気軽にどうぞ！", "Questions or problems? DM me on Twitter!"],
+  "프롬프트": ["プロンプト", "Prompt"],
+  "해씨 받기": ["タネキャッチ", "Seed Catch"],
+  "30초 동안 떨어지는 해씨를 받아요. 금색은 5점, 야근 서류는 피하기!": ["30秒間、落ちてくるタネをキャッチ。金のタネは5点、残業の書類はよけて！", "Catch falling seeds for 30 seconds. Gold ones are worth 5, and dodge the overtime papers!"],
+  "쳇바퀴": ["回し車", "Hamster Wheel"],
+  "화면을 톡톡 누르면 빨라져요. 너무 빠르면...": ["画面を連打すると速くなります。速すぎると…", "Tap to speed up. Go too fast and..."],
+  "보물찾기": ["宝さがし", "Treasure Hunt"],
+  "완충재를 문질러서 숨은 물건을 찾아요. 반짝이면 눌러서 주워요.": ["緩衝材をかき分けて、隠れたものを探そう。光ったら押して拾ってね。", "Dig through the packing peanuts for hidden items. When one sparkles, tap to pick it up."],
+  "다시 숨기기": ["もう一度隠す", "Hide them again"],
+  "배부름": ["おなか", "Tummy"],
+  "기분": ["気分", "Mood"],
+  "배경": ["背景", "Backdrop"],
+  "옷장": ["クローゼット", "Closet"],
+  "날씨": ["天気", "Weather"],
+  "시간": ["時間", "Time"],
+  "목": ["首", "Neck"],
+  "모자": ["ぼうし", "Hat"],
+  "안경": ["メガネ", "Glasses"],
+  "옷": ["服", "Clothes"],
+  "다음 곡": ["次の曲", "Next"],
+  "소리": ["音量", "Volume"],
+  "캐릭터": ["キャラ", "Cast"],
+  "관계캐": ["ペア", "Pairs"],
+  "그림 크게 보기": ["絵を大きく見る", "View larger"],
+  "크게 보기": ["拡大", "Enlarge"],
+  "이전 캐릭터": ["前のキャラ", "Previous character"],
+  "애정도": ["好感度", "Affection"],
+  "다음 캐릭터": ["次のキャラ", "Next character"],
+  "외형": ["外見", "Looks"],
+  "복장": ["服装", "Outfit"],
+  "이전 페어": ["前のペア", "Previous pair"],
+  "눌러서 더 보기": ["押してもっと見る", "Tap for more"],
+  "다음 페어": ["次のペア", "Next pair"],
+  "이전 그림": ["前の絵", "Previous picture"],
+  "다음 그림": ["次の絵", "Next picture"],
+  "두건 O": ["バンダナあり", "Bandana on"],
+  "두건 X": ["バンダナなし", "Bandana off"],
+  "페어": ["ペア", "Pair"],
+  "종족": ["種族", "Species"],
+  "나이": ["年齢", "Age"],
+  "키": ["身長", "Height"],
+  "불명": ["不明", "Unknown"],
+  "인간": ["人間", "Human"],
+  "인어": ["人魚", "Merman"],
+  "뱀파이어": ["ヴァンパイア", "Vampire"],
+  "용인": ["竜人", "Dragonkin"],
+  "꼬리 포함 190cm": ["尾ひれ込みで190cm", "190cm with tail"],
+  "로넌": ["ロナン", "Ronan"],
+  "로넌 피츠제럴드": ["ロナン・フィッツジェラルド", "Ronan Fitzgerald"],
+  "카이": ["カイ", "Kai"],
+  "카이 볼프": ["カイ・ヴォルフ", "Kai Wolf"],
+  "레프": ["レフ", "Lev"],
+  "레프 소콜로프": ["レフ・ソコロフ", "Lev Sokolov"],
+  "히가 진": ["比嘉 迅", "Jin Higa"],
+  "정태웅": ["チョン・テウン", "Jung Tae-woong"],
+  "벡": ["ベック", "Beck"],
+  "체이스": ["チェイス", "Chase"],
+  "금휘": ["クムフィ", "Geum-hwi"],
+  "베일": ["ヴェイル", "Vale"],
+  "코비": ["コビ", "Kobi"],
+  "이고르": ["イゴール", "Igor"],
+  "미나토": ["湊", "Minato"],
+  "사쿠라바 미나토": ["桜庭 湊", "Minato Sakuraba"],
+  "하비에르": ["ハビエル", "Javier"],
+  "하비에르 카레라": ["ハビエル・カレーラ", "Javier Carrera"],
+  "서무영": ["ソ・ムヨン", "Seo Mu-yeong"],
+  "혜성x지찬": ["ヘソン×ジチャン", "Hyeseong x Jichan"],
+  "백혜성": ["ペク・ヘソン", "Baek Hyeseong"],
+  "우지찬": ["ウ・ジチャン", "Woo Jichan"],
+  "매그x론디": ["マグ×ブロンディ", "Mag x Blondie"],
+  "블론디": ["ブロンディ", "Blondie"],
+  "매그너스 MAGNUS": ["マグナス MAGNUS", "Magnus"],
+  "사일x노엘": ["サイラス×ノエル", "Silas x Noel"],
+  "노엘 윈터 (Noel Winter)": ["ノエル・ウィンター (Noel Winter)", "Noel Winter"],
+  "사일리스 크롤리 (Silas Crowley)": ["サイラス・クロウリー (Silas Crowley)", "Silas Crowley"],
+  "사쿠겐x렌야": ["朔玄×煉夜", "Sakugen x Renya"],
+  "렌야 (煉夜)": ["煉夜", "Renya (煉夜)"],
+  "사쿠겐 (朔玄)": ["朔玄", "Sakugen (朔玄)"]
+};
 const $ = i => document.getElementById(i), pick = a => a[Math.random() * a.length | 0], ri = n => Math.random() * n | 0;
 const store = { get(k, d){ try { const v = localStorage.getItem('ai-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem('ai-' + k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -584,7 +915,7 @@ const bar = (k, d) => { S[k] = Math.max(0, Math.min(5, S[k] + d)); store.set(k, 
 
 const DO = [
   () => { if (pet.cheek > 3.5) { act('shock', 26, pick(LINES.full)); return; } act('eat', 48, pick(LINES.eat)); bar('hunger', 1); sfx([660, 880]); },
-  () => { $('gB').textContent = `최고 ${Gm.best}점`; $('gL').textContent = `최고 ${Wh.best}바퀴`; if (BG === 'parcel') lootList(); openWin('gv'); },
+  () => { $('gB').textContent = `최고 ${Gm.best}점`; $('gL').textContent = `최고 ${Wh.best}바퀴`; lootList(); openWin('gv'); },
   () => { act('work', 80, LINES.work[ri(2)]); sfx([440, 440, 520]); },
   () => { act('dance', 130, LINES.dance[2]); if (!Mus.on) Mus.play(); },
   () => { act('sleep', 170, LINES.sleep[0]); sfx([520, 390, 260]); },
@@ -648,12 +979,12 @@ const Es = { on: false, ph: '', x: 0, y: 0, t: 0, d: 1, wrap: 0, u: 3, last: Dat
 const escReady = () => Date.now() - Es.last > 20000 && Date.now() > Es.cool && !document.querySelector('.ov.on') && menuT <= 0;
 const escHome = () => { const r = cv.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * .66]; };
 function escGo(){ const [x, y] = escHome(); Object.assign(Es, { on: true, ph: 'out', t: 0, x, y0: y, y, d: Math.random() < .5 ? -1 : 1, wrap: 0, u: Math.max(2, Math.round(cv.getBoundingClientRect().width / 88)) }); act('out', 1e9); say('산책 다녀올게요', 60); const e = $('esc'); e.style.width = e.style.height = 48 * Es.u + 'px'; e.style.display = 'block'; sfx([523, 784]); }
-const escFloor = () => innerHeight - (inBox ? 22 : 20) * Es.u;
+const escFloor = () => innerHeight - 22 * Es.u;
 function escSay(t){ const b = $('escSay'); b.textContent = t; b.style.display = t ? 'block' : 'none'; }
 function escCatch(){ if (!Es.on || !['walk', 'out'].includes(Es.ph)) return; Es.ph = 'shock'; Es.t = 0; Es.y = escFloor(); escSay(pick(['들켰다!!', '앗 잡혔다', '화장실 가던 길인데요'])); sfx([990, 990, 990]); }
 function escStep(){ const E = Es, W = innerWidth, half = 24 * E.u, [hx, hy] = escHome(); E.t++; const o = { side: 1, foot: 1 + (E.t & 1) }; const arc = (n, a, b, up) => { const k = Math.min(1, E.t / n); return a + (b - a) * k - Math.sin(k * Math.PI) * up; };
   if (E.ph === 'out') { E.y = arc(9, E.y0, escFloor(), 70); E.x += E.d * 5; Object.assign(o, { side: 0, foot: 0, eye: 'happy', mouth: 'open', L: 'up', R: 'up' }); if (E.t >= 9) { E.ph = 'walk'; E.t = 0; } }
-  else if (E.ph === 'walk') { if (E.t % 70 > 56 && E.x > half && E.x < W - half) { Object.assign(o, { side: 0, foot: 0, eye: E.t % 140 > 70 ? 'wink' in EYES ? 'wink' : 'happy' : 'open', mouth: 'w' }); if (E.t % 70 === 57) escSay(pick(['바깥 공기 좋다', '편의점 갈까', '여긴 어디지', '아무도 못 봤지?', '해씨 어디 없나'])); } else { if (E.t % 70 === 0) escSay(''); E.x += E.d * 8; if (E.t % 3 === 0) popAt(E.x, E.y - 6, true); if (BG === 'parcel') { stir(E.x, E.y + 6 * E.u, E.d * 14, 0, 11); if (E.t % 2) rustle(5, true); } }
+  else if (E.ph === 'walk') { if (E.t % 70 > 56 && E.x > half && E.x < W - half) { Object.assign(o, { side: 0, foot: 0, eye: E.t % 140 > 70 ? 'wink' in EYES ? 'wink' : 'happy' : 'open', mouth: 'w' }); if (E.t % 70 === 57) escSay(pick(['바깥 공기 좋다', '편의점 갈까', '여긴 어디지', '아무도 못 봤지?', '해씨 어디 없나'])); } else { if (E.t % 70 === 0) escSay(''); E.x += E.d * 8; stir(E.x, E.y + 6 * E.u, E.d * 14, 0, 11); if (E.t % 2) rustle(5, true); }
     if (E.x < -half) { E.x = W + half; E.wrap = 1; escSay(''); } if (E.x > W + half) { E.x = -half; E.wrap = 1; escSay(''); } if (E.wrap && Math.abs(E.x - hx) < 9) { E.ph = 'in'; E.t = 0; escSay(''); } }
   else if (E.ph === 'shock') { Object.assign(o, { side: 0, foot: 0, eye: 'shock', mouth: 'o', L: 'out', R: 'out' }); if (E.t > 12) { E.ph = 'run'; escSay(''); } }
   else if (E.ph === 'run') { E.y = escFloor(); E.d = hx > E.x ? 1 : -1; E.x += E.d * Math.min(38, Math.abs(hx - E.x)); o.eye = 'shock'; if (Math.abs(hx - E.x) < 2) { E.ph = 'in'; E.t = 0; E.hot = 1; } }
@@ -859,11 +1190,11 @@ function pairCard(tag, c){ const w = document.createElement('div'), b = document
   if (c.owner) { const o = document.createElement('p'); o.append('오너 '); if (/^https?:/.test(c.link || '')) { const a = document.createElement('a'); a.href = c.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.owner; o.append(a); } else o.append(c.owner); t.append(o); } w.append(b, t); return w; }
 function sysPic(i, dir = 0){ const d = RELS[relCur], a = pics(d); if (a.length) sIdx = (i + a.length) % a.length; setWide($('sW'), a[sIdx], `${d.title} 그림 ${sIdx + 1}`, dir); [...$('sH').children].forEach((b, j) => b.setAttribute('aria-pressed', j === sIdx)); }
 function openSys(){ const d = RELS[relCur], a = pics(d); sBack = document.activeElement; sIdx = 0; $('sT').textContent = d.title + (d.relation ? ` : ${d.relation}` : ''); const H = $('sH'); H.innerHTML = '';
-  if (a.length > 1) a.forEach((u, j) => { const b = document.createElement('button'), m = new Image(); b.className = 'slot'; m.src = u; m.alt = ''; b.setAttribute('aria-label', `그림 ${j + 1}`); b.append(m); b.onclick = () => { sysPic(j, j - sIdx); sfx([880]); }; H.append(b); });
+  if (a.length > 1) a.forEach((u, j) => { const b = document.createElement('button'), m = new Image(); b.className = 'slot'; m.src = u; m.alt = ''; b.setAttribute('aria-label', `그림 ${j + 1}`); b.append(m); b.onclick = () => { sysPic(j); openPic(b); }; H.append(b); });
   sysPic(0); $('sP').replaceChildren(pairCard('내 페어', d.me), pairCard('상대 페어', d.you)); $('sys').style.translate = ''; $('sy').classList.add('on'); $('sX').focus({ preventScroll: true }); sfx([523, 659, 988]); }
 function closeSys(){ $('sy').classList.remove('on'); if (sBack) sBack.focus(); sfx([500]); }
 $('wide').onclick = () => { if (!swiped) openSys(); }; $('rP').onclick = () => stepRel(-1); $('rX').onclick = () => stepRel(1); $('sX').onclick = closeSys; $('sy').onclick = e => { if (e.target === $('sy')) closeSys(); };
-$('sW').onclick = () => { const a = pics(RELS[relCur]); zoom($('sW'), { image: a[sIdx], name: RELS[relCur].title }); };
+$('sW').onclick = () => openPic($('sW'));
 // 폰에서는 손가락으로 밀어서 넘기기
 let swX = null, swiped = false; $('wide').style.touchAction = 'pan-y'; $('wide').addEventListener('pointerdown', e => { swX = e.clientX; swiped = false; }); $('wide').addEventListener('pointerup', e => { if (swX !== null && RELS.length > 1 && Math.abs(e.clientX - swX) > 40) { swiped = true; stepRel(e.clientX < swX ? 1 : -1); } swX = null; });
 // 시스템창은 제목 줄을 잡고 옮길 수 있어요
@@ -871,7 +1202,13 @@ let swX = null, swiped = false; $('wide').style.touchAction = 'pan-y'; $('wide')
 let winBack; function openWin(id){ winBack = document.activeElement; $(id).classList.add('on'); document.body.classList.toggle('deco', id === 'dv'); $(id).querySelector('[data-close]').focus({ preventScroll: true }); sfx([660, 880]); }
 function closeWin(){ ['pv', 'dv', 'gv'].forEach(i => $(i).classList.remove('on')); document.body.classList.remove('deco'); if (winBack) winBack.focus(); }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeWin); ['pv', 'gv'].forEach(i => $(i).onclick = e => { if (e.target === $(i)) closeWin(); });
-let zoomBack; function zoom(from, d){ if (from.classList.contains('no')) return; zoomBack = from; $('lI').src = d.image; $('lI').alt = d.name; $('lb').classList.add('on'); $('lb').focus(); }
+let zoomBack, zPair = false;
+/* 페어 그림은 크게 본 채로 넘길 수 있어요 */
+function openPic(from){ zoom(from, { image: pics(RELS[relCur])[sIdx], name: RELS[relCur].title }, true); }
+function stepPic(n){ sysPic(sIdx + n, n); $('lI').src = pics(RELS[relCur])[sIdx]; $('lC').textContent = `${sIdx + 1} / ${pics(RELS[relCur]).length}`; sfx([n > 0 ? 880 : 780]); }
+$('lP').onclick = e => { e.stopPropagation(); stepPic(-1); }; $('lN').onclick = e => { e.stopPropagation(); stepPic(1); };
+{ let x0 = null; $('lb').addEventListener('pointerdown', e => { x0 = e.clientX; }); $('lb').addEventListener('click', e => { const d = x0 === null ? 0 : e.clientX - x0; x0 = null; if (zPair && Math.abs(d) > 40) { e.stopImmediatePropagation(); stepPic(d < 0 ? 1 : -1); } }, true); }
+function zoom(from, d, pair = false){ if (from.classList.contains('no')) return; zoomBack = from; zPair = pair && pics(RELS[relCur]).length > 1; $('lP').hidden = $('lN').hidden = $('lC').hidden = !zPair; if (zPair) $('lC').textContent = `${sIdx + 1} / ${pics(RELS[relCur]).length}`; $('lI').src = d.image; $('lI').alt = d.name; $('lb').classList.add('on'); $('lb').focus(); }
 function unzoom(){ $('lb').classList.remove('on'); if (zoomBack) zoomBack.focus(); }
 
 /* ───────── 시작 ───────── */
@@ -902,7 +1239,7 @@ $('dI').onerror = () => $('por').classList.add('no');
 $('cp').onclick = () => copyText($('pt').value, $('cp')); $('cpA').onclick = () => copyText(pTxt.map(t => t.trim().replace(/,$/, '')).join(',\n'), $('cpA')); $('pt').oninput = () => { pTxt[pIdx] = $('pt').value; }; document.querySelectorAll('[data-part]').forEach(b => b.onclick = () => { setPart(+b.dataset.part); sfx([880]); });
 cv.addEventListener('pointerdown', e => { if (pet.st === 'game') { const r = cv.getBoundingClientRect(); Gm.tx = Math.max(12, Math.min(76, (e.clientX - r.left) / r.width * 88)); } });
 addEventListener('keydown', e => { if (busy() && !document.querySelector('.ov.on')) { if (e.key === 'Escape') { pet.st === 'out' ? escCatch() : stopMode(); return; } if (pet.st === 'game' && /Arrow(Left|Right)/.test(e.key)) { Gm.tx = Math.max(12, Math.min(76, pet.x / 2 + (e.key === 'ArrowLeft' ? -12 : 12))); e.preventDefault(); return; } } const dex = $('ov').classList.contains('on'), z = $('lb').classList.contains('on'); if (/TEXTAREA|INPUT/.test(e.target.tagName) && e.key !== 'Escape') return;
-  const sy = $('sy').classList.contains('on'); if (e.key === 'Escape') { if (z) unzoom(); else if (sy) closeSys(); else if (dex) closeDex(); else if (document.querySelector('#pv.on,#dv.on,#gv.on')) closeWin(); else if (menuT > 0) $('kC').click(); } else if (z && view === 'r') return; else if (dex && view === 'r' && /Arrow(Left|Right)/.test(e.key)) { const n = e.key === 'ArrowRight' ? 1 : -1; if (sy) { if (pics(RELS[relCur]).length > 1) sysPic(sIdx + n, n); } else if (RELS.length > 1) stepRel(n); } else if (dex && view === 'r') return; else if (z && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { show(cur + (e.key === 'ArrowRight' ? 1 : -1)); if (DATA[cur].image) { $('lI').src = DATA[cur].image; $('lI').alt = DATA[cur].name; } else unzoom(); } else if (dex && e.key === 'ArrowLeft') show(cur - 1); else if (dex && e.key === 'ArrowRight') show(cur + 1); else if (!dex && e.key === 'ArrowRight') $('kA').click(); });
+  const sy = $('sy').classList.contains('on'); if (e.key === 'Escape') { if (z) unzoom(); else if (sy) closeSys(); else if (dex) closeDex(); else if (document.querySelector('#pv.on,#dv.on,#gv.on')) closeWin(); else if (menuT > 0) $('kC').click(); } else if (z && view === 'r') { if (zPair && /Arrow(Left|Right)/.test(e.key)) stepPic(e.key === 'ArrowRight' ? 1 : -1); } else if (dex && view === 'r' && /Arrow(Left|Right)/.test(e.key)) { const n = e.key === 'ArrowRight' ? 1 : -1; if (sy) { if (pics(RELS[relCur]).length > 1) sysPic(sIdx + n, n); } else if (RELS.length > 1) stepRel(n); } else if (dex && view === 'r') return; else if (z && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { show(cur + (e.key === 'ArrowRight' ? 1 : -1)); if (DATA[cur].image) { $('lI').src = DATA[cur].image; $('lI').alt = DATA[cur].name; } else unzoom(); } else if (dex && e.key === 'ArrowLeft') show(cur - 1); else if (dex && e.key === 'ArrowRight') show(cur + 1); else if (!dex && e.key === 'ArrowRight') $('kA').click(); });
 // 햄스터 위에서는 쓰다듬는 손으로
 cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 176, y = (e.clientY - r.top) / r.height * 160; if (pet.st === 'game') { Gm.tx = Math.max(12, Math.min(76, x / 2)); } cv.classList.toggle('pat', S.on && !busy() && Math.abs(x - pet.x) < 32 && y > 70 && y < 136); });
 // 눈이 마우스를 따라와요
@@ -910,28 +1247,14 @@ addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), dx 
 // 그림 우클릭·드래그 저장 막기
 addEventListener('contextmenu', e => { if (e.target.closest('img,.por,.lb,.slot,.pimg,.wide,.pc')) e.preventDefault(); }); addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 // 화면 크기에 맞춰 기기 크기 조절
-function fit(){ const [w, h] = inBox ? [innerWidth < 700 ? 552 : 600, 850] : BG === 'paw' ? [516, 740] : [516, 684]; $('dev').style.zoom = Math.min(1.6, innerWidth / w, innerHeight / h); } addEventListener('resize', fit); fit();
+function fit(){ const w = innerWidth < 700 ? 552 : 600, h = 850; $('dev').style.zoom = Math.min(1.6, innerWidth / w, innerHeight / h); } addEventListener('resize', fit); fit();
 if (location.hash === '#dex') openDex(); if (location.hash === '#rel') { openDex(); setView('r'); }   // 주소 뒤에 #dex 를 붙이면 도감부터 열려요
 /* ───────── 기기 바깥 꾸미기 ───────── */
 /* 택배 상자 안: 화면 전체를 완충재로 채워요 */
 const seedRnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const NUTS = (() => { const rn = seedRnd(11), out = []; for (let i = 0; i < 18; i++) { const c = mk(28, 28), g = c.getContext('2d'), a = i * .35 + rn() * .2, cu = i & 1 ? 2.4 : -2.4, cols = i % 6 === 5 ? ['#FFF7D6','#FFF1BE','#F6E2A4'] : ['#FFFDF6','#FDF6E6','#F4E8CC'], pt = [-1, -.5, 0, .5, 1].map(k => [13.5 + Math.cos(a) * k * 6 - Math.sin(a) * cu * k * k, 13.5 + Math.sin(a) * k * 6 + Math.cos(a) * cu * k * k]); pt.forEach(([x, y]) => ell(g, x, y + .5, 5.9, 5.9, '#E2CB9C')); pt.forEach(([x, y]) => ell(g, x, y, 5, 5, cols[1])); pt.forEach(([x, y]) => ell(g, x + .8, y + 2.4, 3.6, 2.4, cols[2])); pt.forEach(([x, y]) => ell(g, x - .6, y - .6, 3.8, 3.6, cols[1])); [1, 2].forEach(k => ell(g, pt[k][0] - 1, pt[k][1] - 2, 2, 1.4, cols[0])); out.push(c); } return out; })();
-/* 뽁뽁이: 눌러서 터뜨려요 */
-const Bb = { u: 4, t: 0, list: [], popped: new Set(), n: 0, total: store.get('pops', 0) }, BUB = [0, 1, 2].map(k => { const c = mk(15, 15), g = c.getContext('2d');
-  if (!k) { ell(g, 7, 7.6, 7, 7, '#A9CBD6'); ell(g, 7, 7, 6.4, 6.4, '#D3E9EE'); ell(g, 7, 8.6, 5, 4.4, '#C2DEE6'); ell(g, 6.6, 6.2, 5, 4.6, '#DDF0F3'); R(g, 3, 4, 3, 1, '#FFFFFF'); R(g, 3, 5, 1, 2, '#FFFFFF'); R(g, 4, 3, 3, 1, '#FFFFFF'); R(g, 10, 10, 1, 1, '#F4FBFC'); R(g, 9, 11, 1, 1, '#F4FBFC'); }
-  else { ell(g, 7, 7, 6.4, 6.4, '#BAD6DE'); ell(g, 7, 7, 5.4, 5.4, '#CFE5EA'); (k === 1 ? [[4,5],[5,6],[6,6],[7,7],[8,7],[9,8],[7,8],[6,9],[8,5],[9,4]] : [[5,9],[6,8],[7,8],[8,7],[9,6],[7,6],[6,5],[5,5],[9,9]]).forEach(([x, y]) => { R(g, x, y, 1, 1, '#9FC2CE'); R(g, x, y + 1, 1, 1, '#E8F5F7'); }); }
-  return c; });
-function drawBubbles(g, W, H, t){ R(g, 0, 0, W, H, '#CBE3E9'); Bb.t = t; Bb.list = []; let j = 0; for (let y = t - 5; y < H - t; y += 13, j++) for (let x = t - 6 + (j & 1) * 7, i = 0; x < W - t; x += 15, i++) { const id = i + ',' + j; Bb.list.push({ x, y, id }); g.drawImage(BUB[Bb.popped.has(id) ? 1 + (i + j) % 2 : 0], x, y); } }
-/* 기기 몸통 위인지 (투명한 모서리는 뽁뽁이로 쳐요) */
+/* 기기 몸통 위인지 (투명한 모서리는 빼고) */
 const onShell = (() => { let d; return (x, y) => { const r = $('shell').getBoundingClientRect(), a = Math.floor((x - r.left) / r.width * 125), b = Math.floor((y - r.top) / r.height * 165); if (a < 0 || b < 0 || a > 124 || b > 164) return false; d = d || $('shell').getContext('2d').getImageData(0, 0, 125, 165).data; return d[(b * 125 + a) * 4 + 3] > 0; }; })();
-function popAt(px, py, soft){ if (BG !== 'bubble' || !S.on || !soft && onShell(px, py)) return false; const x = px / Bb.u, y = py / Bb.u, W = $('parcel').width, H = $('parcel').height, t = Bb.t; if (x < t || y < t || x > W - t || y > H - t) return false; const o = Bb.list.find(o => (x - o.x - 7) ** 2 + (y - o.y - 7) ** 2 < 46); if (!o || Bb.popped.has(o.id)) return false;
-  Bb.popped.add(o.id); const g = $('parcel').getContext('2d'); g.save(); g.beginPath(); g.rect(t + 1, t + 1, W - 2 * t - 2, H - 2 * t - 2); g.clip(); g.beginPath(); g.rect(o.x, o.y, 15, 15); g.clip(); R(g, o.x, o.y, 15, 15, '#CBE3E9'); Bb.list.filter(k => Math.abs(k.x - o.x) < 15 && Math.abs(k.y - o.y) < 14).forEach(k => g.drawImage(BUB[Bb.popped.has(k.id) ? 1 + (k.x + k.y) % 2 : 0], k.x, k.y)); shade(g, W, H, t); g.restore();
-  if (AC && Mus.vol) { const n = AC.currentTime; nz(AC, out, noise, n, .035, soft ? .12 : .5, 1500); tone(AC, out, 300 + Math.random() * 160, n, .05, soft ? .06 : .22, 'sine', 90); }
-  Bb.n++; if (!soft) { store.set('pops', ++Bb.total); if (!busy() && pet.st !== 'sleep') { if (Bb.n % 30 === 0) act('joy', 26, pick(['뽁뽁뽁!', '스트레스 풀린다', '나도 할래', '멈출 수가 없어'])); else if (Bb.n % 12 === 0) say(pick(['뽁!', '톡톡', '방금 소리 좋았다']), 20); } }
-  if (!Bb.list.some(k => !Bb.popped.has(k.id) && seen(k))) { setTimeout(() => { Bb.popped.clear(); drawParcel(); if (!busy()) act('jump', 30, '새 뽁뽁이 왔어요!'); sfx([523, 659, 784, 1047]); }, 900); } return true; }
-/* 기기 밑이나 벽에 가려서 못 누르는 칸은 빼고 세요 */
-function seen(k){ const u = Bb.u, x = (k.x + 7) * u, y = (k.y + 7) * u, m = (Bb.t + 1) * u; if (x < m || y < m || x > innerWidth - m || y > innerHeight - m || onShell(x, y)) return false; const e = document.elementFromPoint(x, y); return !!e && (e.classList.contains('stage') || e.id === 'parcel'); }
-
 function shade(g, W, H, t){
   for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(110,66,26,${.3 - i * .04})`; g.fillRect(t + i, t + i, W - 2 * (t + i), 1); g.fillRect(t + i, t + i, 1, H - 2 * (t + i)); }
 }
@@ -949,7 +1272,7 @@ const LOOT = [
 const got = new Set(store.get('loot', [])), Pk = { u: 4, W: 0, H: 0, t: 0, back: [], front: [], items: [], run: false, wall: null, seen: new Set() };
 const lootArt = (g, it, x, y) => spr(g, it.art, x - (it.art[0].length >> 1), y - (it.art.length >> 1), false, { ...HC, k: '#5B3413', n: '#8A5428', ...it.map });
 function nutImg(a, cu, cols){ const c = mk(28, 28), g = c.getContext('2d'), pt = [-1, -.5, 0, .5, 1].map(k => [13.5 + Math.cos(a) * k * 6 - Math.sin(a) * cu * k * k, 13.5 + Math.sin(a) * k * 6 + Math.cos(a) * cu * k * k]); pt.forEach(([x, y]) => ell(g, x, y + .5, 5.9, 5.9, '#E2CB9C')); pt.forEach(([x, y]) => ell(g, x, y, 5, 5, cols[1])); pt.forEach(([x, y]) => ell(g, x + .8, y + 2.4, 3.6, 2.4, cols[2])); pt.forEach(([x, y]) => ell(g, x - .6, y - .6, 3.8, 3.6, cols[1])); [1, 2].forEach(k => ell(g, pt[k][0] - 1, pt[k][1] - 2, 2, 1.4, cols[0])); return c; }
-const SPN = BG !== 'parcel' ? [] : [['#FFFDF6','#FDF6E6','#F4E8CC'], ['#FFF7D6','#FFF1BE','#F6E2A4']].map(cols => Array.from({ length: 16 }, (_, i) => nutImg(i / 16 * 6.2832, 2.4, cols)));
+const SPN = [['#FFFDF6','#FDF6E6','#F4E8CC'], ['#FFF7D6','#FFF1BE','#F6E2A4']].map(cols => Array.from({ length: 16 }, (_, i) => nutImg(i / 16 * 6.2832, 2.4, cols)));
 const tint = (n, col) => { const c = mk(28, 28), g = c.getContext('2d'); g.drawImage(n, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, 28, 28); return c; }, SPD = SPN.map(a => a.map(n => tint(n, 'rgba(110,62,18,.36)')));
 const nut = (x, y, a) => ({ x, y, a, k: Math.random() < .17 ? 1 : 0, vx: 0, vy: 0, va: 0 }), rot = a => ((Math.round(a / 6.2832 * 16) % 16) + 16) % 16;
 /* 화면 칸 → 기기 칸 */
@@ -964,7 +1287,7 @@ function buildLoose(){ const { W, H, t, u } = Pk, D = devAt(), rn = Math.random;
   edge(W, (p, d) => put(p, d)); edge(W, (p, d) => put(p, H - 1 - d)); edge(H, (p, d) => put(d - o, p)); edge(H, (p, d) => put(W - 1 - d + o, p)); Pk.front.forEach(n => n.x0 = n.x);
   hideLoot(); paintLoose(); }
 function hideLoot(){ const { W, H, t, u } = Pk, D = devAt(), left = LOOT.filter(l => !got.has(l.id)); Pk.items = []; Pk.seen.clear();
-  left.forEach(l => { for (let tries = 0; tries < 400; tries++) { const x = t + 11 + Math.random() * (W - 2 * t - 22), y = t + 11 + Math.random() * (H - 2 * t - 22), X = (x * u - D.l) / D.z, Y = (y * u - D.t) / D.z; if (X > -9 && X < 134 && Y > -6 && Y < 176) continue; const gap = tries < 250 ? 26 : 14; if (Pk.items.some(i => Math.hypot(i.x - x, i.y - y) < gap)) continue; Pk.items.push({ ...l, x: Math.round(x), y: Math.round(y) }); [[0, 0], [-5, 4], [5, -3]].forEach(([a, b]) => Pk.back.push(nut(x + a, y + b, Math.random() * 6.28))); break; } }); }
+  left.forEach(l => { for (let tries = 0; tries < 400; tries++) { const x = t + 11 + Math.random() * (W - 2 * t - 22), y = t + 11 + Math.random() * (H - 2 * t - 22), X = (x * u - D.l) / D.z, Y = (y * u - D.t) / D.z; if (X > -9 && X < 134 && Y > -6 && Y < 176 || x * u > innerWidth - 280 && y * u < 90) continue; const gap = tries < 250 ? 26 : 14; if (Pk.items.some(i => Math.hypot(i.x - x, i.y - y) < gap)) continue; Pk.items.push({ ...l, x: Math.round(x), y: Math.round(y) }); [[0, 0], [-5, 4], [5, -3]].forEach(([a, b]) => Pk.back.push(nut(x + a, y + b, Math.random() * 6.28))); break; } }); }
 const bare = i => !Pk.back.some(n => Math.hypot(n.x - i.x, n.y - i.y) < 9) && !Pk.front.some(n => Math.hypot(n.x - i.x, n.y - i.y) < 8);
 function paintLoose(){ const g = $('nuts').getContext('2d'); g.clearRect(0, 0, Pk.W, Pk.H); Pk.items.forEach(i => { const f = bare(i); ell(g, i.x, i.y + 2, 8, 6, 'rgba(110,62,18,.22)'); lootArt(g, i, i.x, i.y); if (f && (T >> 2) % 3 === 0) spr(g, FX.star, i.x + 4, i.y - 10); }); Pk.back.forEach(n => g.drawImage(SPN[n.k][rot(n.a)], Math.round(n.x - 14), Math.round(n.y - 14)));
   const w = $('wall').getContext('2d'); w.clearRect(0, 0, Pk.W, Pk.H); w.drawImage(Pk.wall, 0, 0); Pk.front.forEach(n => { const s = rot(n.a), x = Math.round(n.x - 14), y = Math.round(n.y - 14); w.drawImage(SPD[n.k][s], x, y + 2); w.drawImage(SPN[n.k][s], x, y); }); }
@@ -987,16 +1310,15 @@ function lootList(){ const L = $('gI'); L.innerHTML = ''; LOOT.forEach(l => { co
 
 function drawParcel(){ const u = Math.max(2, Math.round(4 * parseFloat($('dev').style.zoom || 1))), W = Math.ceil(innerWidth / u), H = Math.ceil(innerHeight / u), c = $('parcel'), g = c.getContext('2d'), rn = seedRnd(77), t = innerWidth < 700 ? 4 : 11;
   c.width = W; c.height = H; c.style.width = W * u + 'px'; c.style.height = H * u + 'px'; R(g, 0, 0, W, H, '#E2CB9C');
-  const spots = []; if (BG !== 'bubble') for (let y = 0; y < H + 10; y += 9) for (let x = 0; x < W + 10; x += 9) spots.push([x + rn() * 7 - 14, y + rn() * 7 - 14, rn()]); spots.sort((a, b) => a[2] - b[2]).forEach(([x, y, k], i) => { g.drawImage(NUTS[k * 997 % 18 | 0], x | 0, y | 0); if (false) spr(g, ['..k..','.kWk.','kWtWk','kWtWk','kWtWk','.kkk.'], (x | 0) + 11, (y | 0) + 11, false, { ...HC, k: '#8A5A34', t: '#6B5648' }); });
-  if (BG === 'parcel') { R(g, 0, 0, W, H, 'rgba(150,100,45,.24)'); Object.assign(Pk, { u, W, H, t }); const n = $('nuts'); n.width = W; n.height = H; n.style.width = W * u + 'px'; n.style.height = H * u + 'px'; }
-  Bb.u = u; if (BG === 'bubble') drawBubbles(g, W, H, t);
+  const spots = []; for (let y = 0; y < H + 10; y += 9) for (let x = 0; x < W + 10; x += 9) spots.push([x + rn() * 7 - 14, y + rn() * 7 - 14, rn()]); spots.sort((a, b) => a[2] - b[2]).forEach(([x, y, k], i) => { g.drawImage(NUTS[k * 997 % 18 | 0], x | 0, y | 0); });
+  R(g, 0, 0, W, H, 'rgba(150,100,45,.24)'); Object.assign(Pk, { u, W, H, t }); const n = $('nuts'); n.width = W; n.height = H; n.style.width = W * u + 'px'; n.style.height = H * u + 'px';
   shade(g, W, H, t);
   drawWall(W, H, t, u); }
 function drawWall(W, H, t, u){ const c = $('wall'), g = c.getContext('2d'); c.width = W; c.height = H; c.style.width = W * u + 'px'; c.style.height = H * u + 'px';
   // 상자 벽
   for (let i = 0; i < t; i++) { const f = i / t; R(g, i, i, W - 2 * i, 1, f < .16 ? '#F0C58E' : '#B87E48'); R(g, i, i, 1, H - 2 * i, f < .16 ? '#F0C58E' : '#C68C54'); R(g, W - 1 - i, i, 1, H - 2 * i, f < .16 ? '#F0C58E' : '#C68C54'); R(g, i, H - 1 - i, W - 2 * i, 1, f < .16 ? '#F0C58E' : '#D79E66'); }
   R(g, t, t, W - 2 * t, 1, OL); R(g, t, H - 1 - t, W - 2 * t, 1, OL); R(g, t, t, 1, H - 2 * t, OL); R(g, W - 1 - t, t, 1, H - 2 * t, OL); for (let i = 0; i < t; i++) [[i, i], [W - 1 - i, i], [i, H - 1 - i], [W - 1 - i, H - 1 - i]].forEach(([x, y]) => R(g, x, y, 1, 1, OL));
-  if (BG === 'parcel') { Pk.wall = mk(W, H); Pk.wall.getContext('2d').drawImage(c, 0, 0); buildLoose(); } }
+  Pk.wall = mk(W, H); Pk.wall.getContext('2d').drawImage(c, 0, 0); buildLoose(); }
 /* 기기가 완충재에 살짝 파묻힌 모습 */
 const eggHalf = (y, d = 0) => { const t = (y - 90) / (72 + d); return Math.abs(t) >= 1 ? 0 : (60 + d) * (1 - Math.abs(t) ** 2.6) ** (1 / 2.6) * (1 + .08 * t); };
 function drawNest(){ const b = $('nestB').getContext('2d'), f = $('nestF').getContext('2d');
@@ -1010,25 +1332,11 @@ function drawLid(){ const u = Math.max(3, Math.round(4 * parseFloat($('dev').sty
       const y = H * (small ? .1 : .3); [[0,0],[-11,0],[11,0],[-6,10],[6,10]].forEach(([x, z]) => { ell(g, m + x, y + z, 4.5, 4.5, '#A86E38'); ell(g, m + x, y + z, 3.5, 3.5, '#3A2012'); }); [0, 11].forEach(x => { R(g, m + x - 1, y - 1, 2, 3, '#FFFFFF'); R(g, m + x, y, 1, 2, '#111'); });
       spr(g, ['.rrrrrrr.','.r.....r.','.r.....r.','..r...r..','...rrr...','....r....','....r....','...rrr...'], m - (small ? 9 : 14), H * .8, false, { r: '#A0522D' }); spr(g, ['...r...','..rrr..','.rrrrr.','...r...','...r...','...r...','rrrrrrr'], m + 5, H * .8 + 1, false, { r: '#A0522D' }); }
     else { const y = H * (small ? .12 : .32); for (let a = 0; a < 6.3; a += .04) { R(g, m + Math.cos(a) * 13, y + Math.sin(a) * 13, 1, 1, '#C8553D'); R(g, m + Math.cos(a) * 11, y + Math.sin(a) * 11, 1, 1, '#C8553D'); } ell(g, m, y + 3, 5, 4, '#C8553D'); [[-6,-2],[-2,-6],[3,-6],[7,-2]].forEach(([x, z]) => ell(g, m + x, y + z, 2, 2.4, '#C8553D')); } }); }
-function drawPaws(){ const b = $('pawL').getContext('2d'), f = $('finL').getContext('2d');
-  const tube = (y0, y1, c0, c1, w0, w1, cols) => { for (let y = y0; y < y1; y++) { const k = (y - y0) / (y1 - y0), c = Math.round(c0 + (c1 - c0) * k), w = Math.round(w0 + (w1 - w0) * k); R(b, c - w - 1, y, w * 2 + 2, 1, OL); R(b, c - w, y, w * 2, 1, cols[1]); R(b, c - w, y, 3, 1, cols[0]); R(b, c + w - 4, y, 4, 1, cols[2]); } };
-  const fur = ['#FFD88F','#F7B354','#E0903A'];
-  ell(b, 24, 26, 20, 19, OL); tube(34, 54, 23, 21, 16, 12, fur); ell(b, 24, 26, 19, 18, ['#FFD88F','#F7B354','#F7B354','#F7B354','#E0903A']);
-  [[12,24],[16,33],[21,41],[13,16]].forEach(([x, y]) => { R(b, x, y, 1, 2, '#E0903A'); R(b, x + 1, y + 2, 1, 2, '#E0903A'); });
-  // 까만 정장 소매 + 흰 셔츠 끝
-  tube(58, 170, 21, 14, 18, 24, ['#50505F','#2E2E3A','#1E1E28']); R(b, 1, 57, 40, 1, OL); R(b, 3, 49, 36, 9, OL); R(b, 4, 50, 34, 7, '#FFFDF6'); R(b, 32, 50, 6, 7, '#EBDCC8'); R(b, 9, 52, 3, 3, '#FFC93A'); [66, 73, 80].forEach(y => R(b, 8, y, 2, 2, '#FFC93A'));
-  // 기기를 감싼 동글동글한 손가락
-  [[31,10],[34,20],[34,30],[31,40]].forEach(([x, y]) => { ell(f, x, y, 8, 6, OL); ell(f, x, y, 7, 5, ['#FFD88F','#F7B354','#F7B354','#E0903A']); ell(f, x + 4, y, 3, 3.5, ['#FFC4BC','#FFA9A9']); });
-  const r = (a, c) => { const g = $(a).getContext('2d'); g.translate(60, 0); g.scale(-1, 1); g.drawImage($(c), 0, 0); }; r('pawR', 'pawL'); r('finR', 'finL');
-  const sq = (id, w) => $(id).addEventListener('pointerdown', () => { w.forEach(k => $('dev').classList.add('sq' + k)); setTimeout(() => $('dev').classList.remove('sqL', 'sqR'), 150); }); sq('kA', ['L']); sq('kC', ['R']); sq('kB', ['L', 'R']); }
-if (inBox) { drawParcel(); drawNest(); drawLid(); let rz; let rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (matchMedia('(pointer: coarse)').matches && rw === innerWidth) return; rw = innerWidth; drawParcel(); if ($('lid')) drawLid(); }, 120); }); $('lid').onclick = () => { if ($('lid').classList.contains('off')) return; Mus.ready(); sfx([300, 360, 440, 620]); $('lid').classList.add('off'); setTimeout(wake, 850); }; } else ['parcel', 'nuts', 'wall', 'nestB', 'nestF', 'lid'].forEach(i => $(i).remove());
-if (BG === 'paw') drawPaws(); else document.querySelectorAll('.paw').forEach(e => e.remove());
-document.body.classList.add('bg-' + BG);
-if (BG === 'bubble') { let dn = false; const ok = e => e.target.classList.contains('stage') || e.target.id === 'parcel'; addEventListener('pointerdown', e => { if (ok(e)) { dn = true; popAt(e.clientX, e.clientY); } }); addEventListener('pointermove', e => { if (dn) { const t = document.elementFromPoint(e.clientX, e.clientY); if (t && ok({ target: t })) popAt(e.clientX, e.clientY); } }); ['pointerup', 'pointercancel'].forEach(k => addEventListener(k, () => dn = false)); }
-if (BG === 'parcel') { let d = null; const ok = e => e.target.classList.contains('stage') || ['parcel', 'nuts'].includes(e.target.id); addEventListener('pointerdown', e => { if (S.on && ok(e) && !onShell(e.clientX, e.clientY)) d = [e.clientX, e.clientY, 0]; }); addEventListener('pointermove', e => { if (!d) return; const x = e.clientX - d[0], y = e.clientY - d[1], m = Math.hypot(x, y); if (m < 3) return; const n = Math.min(6, Math.ceil(m / 30)); for (let i = 1; i <= n; i++) stir(d[0] + x * i / n, d[1] + y * i / n, x / n, y / n); d[0] = e.clientX; d[1] = e.clientY; d[2] += m; rustle(m); }); addEventListener('pointerup', e => { if (d && d[2] < 8) pickLoot(e.clientX, e.clientY); d = null; }); addEventListener('pointercancel', () => d = null);
+drawParcel(); drawNest(); drawLid(); let rz; let rw = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (matchMedia('(pointer: coarse)').matches && rw === innerWidth) return; rw = innerWidth; drawParcel(); if ($('lid')) drawLid(); }, 120); }); $('lid').onclick = () => { if ($('lid').classList.contains('off')) return; Mus.ready(); sfx([300, 360, 440, 620]); $('lid').classList.add('off'); setTimeout(wake, 850); };
+{ let d = null; const ok = e => e.target.classList.contains('stage') || ['parcel', 'nuts'].includes(e.target.id); addEventListener('pointerdown', e => { if (S.on && ok(e) && !onShell(e.clientX, e.clientY)) d = [e.clientX, e.clientY, 0]; }); addEventListener('pointermove', e => { if (!d) return; const x = e.clientX - d[0], y = e.clientY - d[1], m = Math.hypot(x, y); if (m < 3) return; const n = Math.min(6, Math.ceil(m / 30)); for (let i = 1; i <= n; i++) stir(d[0] + x * i / n, d[1] + y * i / n, x / n, y / n); d[0] = e.clientX; d[1] = e.clientY; d[2] += m; rustle(m); }); addEventListener('pointerup', e => { if (d && d[2] < 8) pickLoot(e.clientX, e.clientY); d = null; }); addEventListener('pointercancel', () => d = null);
   setInterval(() => { if (!document.hidden && !Pk.run && Pk.items.some(bare)) paintLoose(); }, 240); }
 $('gR').onclick = () => { got.clear(); store.set('loot', []); if (wear.neck === 8) { wear.neck = 0; store.set('wear', wear); marks(); } gold(); drawParcel(); lootList(); sfx([660, 520]); };
-if (BG !== 'parcel') $('gT').remove(); else gold();
+gold();
 /* 마우스를 올리면 뜨는 설명 (문구는 여기서 바꾸세요) */
 const TIPS = ['해씨를 한 알 줘요', '해씨 받기, 쳇바퀴, 보물찾기', '보고서를 맡겨요', '음악에 맞춰 둠칫둠칫', '모자 쓰고 쿨쿨 자요', '배경, 날씨, 옷장, 음악', '터스햄 소개와 연락처', '캐릭터 그림, 프롬프트, 관계캐'];
 const tip = (name, text, x, y, up) => { const t = $('tip'); t.firstChild.textContent = name; t.lastChild.textContent = text; t.style.display = 'block'; const w = t.offsetWidth / 2 + 8; t.style.left = Math.max(w, Math.min(innerWidth - w, x)) + 'px'; t.style.top = y + 'px'; t.style.translate = up ? '-50% -100%' : '-50% 0'; }, tipOff = () => { $('tip').style.display = 'none'; };
@@ -1039,5 +1347,31 @@ cv.addEventListener('pointerleave', tipOff); addEventListener('pointerdown', tip
 $('esc').onclick = escCatch;
 draw(); setInterval(() => { if (!document.hidden) draw(); }, 80);
 document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume(); });
+/* ───────── 언어 바꾸기 (한국어 / 日本語 / English) ─────────
+   화면에 나온 한국어를 TR 목록에서 찾아 바꿔요. 목록에 없는 말은 한국어 그대로 보여요 */
+let lang = 'ko'; const LN = { ja: 0, en: 1 };
+const PAT = [
+  [/^최고 (\d+)점$/, '最高 $1点', 'Best: $1 pts'], [/^최고 (\d+)바퀴$/, '最高 $1周', 'Best: $1 laps'], [/^(\d+)바퀴$/, '$1周', '$1 laps'],
+  [/^(\d+)점  (-?\d+)초$/, '$1点  $2秒', '$1 pts  $2s'], [/^(\d+)점$/, '$1点', '$1 pts'], [/^최고 기록 (\d+)점$/, '最高記録 $1点', 'Best: $1 pts'], [/^오늘의 직급: (.+)$/, '今日の役職：$1', 'Today you are: $1'],
+  [/^찾은 물건 (\d+) \/ (\d+)$/, '見つけたもの $1 / $2', 'Found $1 / $2'], [/^5칸 중 (\d)칸$/, '5つ中$1つ', '$1 out of 5'], [/^애정도 (\d)$/, '好感度 $1', 'Affection $1'],
+  [/^(\d+)번째: (.+)$/, '$1番目：$2', 'No. $1: $2'], [/^(.+) 자세히 보기$/, '$1を詳しく見る', 'More about $1'], [/^(.+) 그림 크게 보기$/, '$1の絵を大きく見る', 'Enlarge $1'], [/^(.+) 그림 (\d+)$/, '$1の絵 $2', '$1, picture $2'], [/^그림 (\d+)$/, '絵 $1', 'Picture $1'], [/^버전 (\d+)$/, 'バージョン $1', 'Version $1'],
+  [/^(종족|나이|키)  (.+)$/, '$1  $2', '$1  $2'], [/^(.+) : (.+)$/, '$1 : $2', '$1 : $2']
+];
+function tl(s){ if (lang === 'ko' || !/[가-힣]/.test(s)) return s; const k = LN[lang], t = s.trim(); if (!t) return s; if (TR[t]) return s.replace(t, () => TR[t][k]);
+  if (t.includes('\n')) return t.split('\n').map(tl).join('\n');
+  // 도감 소개줄: 《한국어 이름 / 원어 이름》男 · 28age · 182cm
+  const c = t.match(/^《(.+?) \/ (.+?)》(.) · (.+?)age · (.+)$/); if (c) { const n = TR[c[1]] || [c[1], c[1]], a = n[k], b = k ? '' : n[0] === c[2] ? n[1] : c[2]; return `《${a}${b && b !== a ? ' / ' + b : ''}》` + (k ? ` ${c[3] === '男' ? 'Male' : c[3] === '女' ? 'Female' : c[3]} · ${c[4]} · ${c[5]}` : `${c[3]} · ${c[4]}歳 · ${c[5]}`); }
+  for (const p of PAT) { const m = t.match(p[0]); if (m) return p[k + 1].replace(/\$(\d)/g, (_, i) => tl(m[i])); }
+  return s; }
+const trMap = new WeakMap(), trSkip = e => !e || e.closest('script,style,textarea,[translate=no]');
+function trText(n){ if (trSkip(n.parentElement)) return; let r = trMap.get(n); if (!r || r.out !== n.data) trMap.set(n, r = { ko: n.data }); r.out = tl(r.ko); if (n.data !== r.out) n.data = r.out; }
+function trAttr(e){ if (trSkip(e)) return; const m = trMap.get(e) || {}; trMap.set(e, m); ['aria-label', 'alt'].forEach(a => { const v = e.getAttribute(a); if (!v) return; if (!m[a] || m[a].out !== v) m[a] = { ko: v }; m[a].out = tl(m[a].ko); if (v !== m[a].out) e.setAttribute(a, m[a].out); }); }
+function trAll(root){ if (root.nodeType === 3) return trText(root); if (root.nodeType !== 1) return; trAttr(root); const w = document.createTreeWalker(root, 5); while (w.nextNode()) w.currentNode.nodeType === 3 ? trText(w.currentNode) : trAttr(w.currentNode); }
+new MutationObserver(l => l.forEach(m => m.type === 'childList' ? m.addedNodes.forEach(trAll) : m.type === 'attributes' ? trAttr(m.target) : trText(m.target))).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt'] });
+function setLang(l, keep = true){ lang = l in LN ? l : 'ko'; if (keep) store.set('lang', lang); document.documentElement.lang = lang;
+  if (lang === 'ja' && !$('jaFont')) { const f = document.createElement('link'); f.id = 'jaFont'; f.rel = 'stylesheet'; f.href = 'https://cdn.jsdelivr.net/npm/@fontsource/dotgothic16@5/400.css'; document.head.append(f); }
+  trAll(document.body); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); }
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); sfx([880]); });
+setLang((location.search.match(/[?&]lang=(ko|ja|en)/) || [])[1] || store.get('lang', 'ko'), false);   // 주소 뒤에 ?lang=ja 를 붙이면 일본어로 열려요
 
 </script></body></html>
