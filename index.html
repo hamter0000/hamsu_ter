@@ -83,12 +83,12 @@ button.slot:hover canvas{animation:hop .4s steps(3)}@keyframes hop{50%{transform
 .inf{font-size:12px;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ta{border:12px solid;border-image:var(--f-slot) 16 fill/16px}
 textarea{display:block;width:100%;height:96px;border:0;background:transparent;color:inherit;font-size:12px;line-height:1.7;resize:none;outline-offset:8px}
-.cp{font-size:12px;white-space:nowrap}
+.cp{font-size:12px;white-space:nowrap}.cps{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}#pTab{display:contents}#cpA{order:2}#pTab[hidden]{display:none}@media(max-width:760px){.inf{flex-wrap:wrap}}
 .lb{z-index:30;background:rgba(60,32,8,.88);overflow:hidden}.lb figure{margin:0;border:16px solid;border-image:var(--f-scr) 16 fill/16px}
 .lb img{max-width:calc(100vw - 60px);max-height:calc(100svh - 60px)}
 .pf{width:min(330px,100%);margin:auto}.dc2{width:270px}.win>h2:has(.x){display:flex;justify-content:space-between;align-items:center}.win>h2 .x{margin:-4px 0}
 .dc2 .st{margin-bottom:12px}
-.pimg img{height:230px}
+.pimg img{height:auto;max-height:min(300px,38svh)}#ver{display:flex;gap:4px;margin-top:6px}#ver[hidden]{display:none}#ver .btn{flex:1}@media(max-width:760px){#ver{order:2}}.mep{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}.mep b{grid-column:1/-1;font-size:14px}.mep .cp{padding-left:0;padding-right:0}
 /* 꾸미기 창은 기기를 가리지 않게 옆에 떠요 */
 .peek{background:none;pointer-events:none;justify-content:flex-end;padding-right:max(16px,calc(50vw - 640px))}.peek .win{pointer-events:auto;max-height:calc(100svh - 28px);overflow:auto}
 .snd{position:absolute;left:374px;top:136px;width:36px;height:32px;padding:0}.snd canvas{width:36px;height:32px}
@@ -160,10 +160,14 @@ html,body,.ov{cursor:var(--c-arrow)}button,a,.lb,.lb *,.lcd canvas,.start,#esc,i
 <canvas id="esc" width="48" height="48" aria-label="탈출한 햄스터 잡기"></canvas><div class="say" id="escSay"></div>
 <div class="ov" id="pv" role="dialog" aria-modal="true" aria-label="프로필"><section class="win pf"><h2>프로필<button class="btn x" data-close>닫기</button></h2>
    <!-- 프로필 이미지: src="" 안의 주소를 바꾸세요 -->
-   <div class="pimg"><img id="pimg" src="https://i.imgur.com/OzDxfUY.jpeg" alt="터스햄 프로필 이미지"><canvas id="pham" width="48" height="48"></canvas></div>
+   <div class="pimg"><img id="pimg" src="https://i.imgur.com/Bsz3eXr.png" alt="터스햄 프로필 이미지"><canvas id="pham" width="48" height="48"></canvas></div>
    <b class="name">터스햄</b><span class="adult">성인</span>
    <dl class="rows"><div><dt>활동</dt><dd>프롬, 짤뽑, 제작 위주</dd></div><div><dt>플랫폼</dt><dd>블룸 · 팅글 · 위프 활동중</dd></div><div><dt>싫어요</dt><dd>미성년자 · 저격트 · 우울트</dd></div><div><dt>연락처</dt><dd><a href="https://x.com/hamsu_ter" target="_blank" rel="noopener">X @hamsu_ter</a></dd></div></dl>
-   <p class="small">궁금한점이나 문제가 있다면 트위터 디엠으로 연락 주세요!</p></section></div>
+   <p class="small">궁금한점이나 문제가 있다면 트위터 디엠으로 연락 주세요!</p>
+   <!-- 프로필 캐릭터 프롬프트: meA 외형, meB 복장 -->
+   <script type="text/plain" id="meA">1girl, solo, hamster girl, 1.1::blonde hair::, 1.05::golden hair::, white streaked hair, 1.1::double bun::, 1.05::messy hair bun::, high buns, 1.4::white ribbons tied around hair buns::, 1.3::ribbons woven into buns::, 1.3::long ribbon tails hanging down from buns::, 1.1::blunt bangs::, 1.1::long sidelocks::, sidelocks reaching chest, loose hair strands, hair up, black eyes, eyelashes, 1.1::tiny hamster ears::, 1.05::small animal ears::, partially hidden ears, 1.1::hamster hair ornament::, hairclip,</script>
+   <script type="text/plain" id="meB">1.5::oversized white track jacket::, 1.4::zipped up to the chin::, 1.3::high collar::, 1.4::sleeves past wrists::, 1.3::sleeves covering half of hands::, 1.2::jacket reaching mid-thigh::, 1.4::white thighhighs::, 1.3::over-the-knee socks::, 1.3::zettai ryouiki::, 1.3::white sneakers::, 1.5::costume angel wings::, 1.4::fake wings worn with shoulder straps::, 1.3::wearable wings::, 1.3::small fluffy white wings::, 1.2::straps over shoulders::</script>
+   <div class="mep"><b>프롬프트</b><button class="btn cp" data-me="0">외형 복사</button><button class="btn cp" data-me="1">복장 복사</button><button class="btn cp" data-me="2">둘 다 복사</button></div></section></div>
 <div class="ov" id="gv" role="dialog" aria-modal="true" aria-label="놀기"><section class="win pf"><h2>놀기<button class="btn x" data-close>닫기</button></h2>
  <button class="btn play" id="gS"><b>해씨 받기</b><span>30초 동안 떨어지는 해씨를 받아요. 금색은 5점, 야근 서류는 피하기!</span><em id="gB"></em></button>
  <button class="btn play" id="gW"><b>쳇바퀴</b><span>화면을 톡톡 누르면 빨라져요. 너무 빠르면...</span><em id="gL"></em></button>
@@ -175,9 +179,9 @@ html,body,.ov{cursor:var(--c-arrow)}button,a,.lb,.lb *,.lcd canvas,.start,#esc,i
  <div id="t_wear" class="ward" hidden><p class="lbl">목</p><div class="opts" id="w_neck"></div><p class="lbl">모자</p><div class="opts" id="w_hat"></div><p class="lbl">안경</p><div class="opts" id="w_face"></div><p class="lbl">옷</p><div class="opts" id="w_body"></div></div>
  <div id="t_music" hidden><div class="trk"><span id="trk"></span><span class="eq" id="eq"><i></i><i></i><i></i><i></i></span></div><div class="mus"><button class="btn" id="mP">재생</button><button class="btn" id="mN">다음 곡</button></div><div class="mus small"><label for="mV">소리</label><input id="mV" type="range" min="0" max="100" value="45"></div></div></section></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="캐릭터 도감"><section class="win dex"><h2><canvas id="dxIc" width="16" height="16"></canvas><span>캐릭터 도감</span><button class="btn x" id="tC" aria-pressed="true">캐릭터</button><button class="btn x" id="tR" aria-pressed="false">관계캐</button><button class="btn x" id="dxX">닫기</button></h2>
- <div class="dx" id="vC"><div><div class="tagn" id="dN"></div><button class="por" id="por" aria-label="그림 크게 보기"><img id="dI" alt=""><canvas id="dC" width="44" height="64"></canvas><span class="big">크게 보기</span></button>
+ <div class="dx" id="vC"><div><div class="tagn" id="dN"></div><div id="ver" hidden></div><button class="por" id="por" aria-label="그림 크게 보기"><img id="dI" alt=""><canvas id="dC" width="44" height="64"></canvas><span class="big">크게 보기</span></button>
   <div class="nav"><button class="btn" id="dP" aria-label="이전 캐릭터">◀</button><div class="like" id="like" aria-label="애정도"></div><button class="btn" id="dX" aria-label="다음 캐릭터">▶</button></div></div>
- <div class="dc"><div class="bx" id="bx"></div><div class="inf"><span id="dT"></span><button class="btn cp" id="cp">프롬프트 복사</button></div><div class="ta"><textarea id="pt" aria-label="프롬프트" spellcheck="false"></textarea></div></div></div>
+ <div class="dc"><div class="bx" id="bx"></div><div class="inf"><span id="dT"></span><div class="cps"><span id="pTab" hidden><button class="btn cp" data-part="0">외형</button><button class="btn cp" data-part="1">복장</button><button class="btn cp" id="cpA">둘 다 복사</button></span><button class="btn cp" id="cp">프롬프트 복사</button></div></div><div class="ta"><textarea id="pt" aria-label="프롬프트" spellcheck="false"></textarea></div></div></div>
  <div class="rel" id="vR" hidden><div class="car"><button class="btn arr" id="rP" aria-label="이전 페어">◀</button><button class="wide" id="wide"><img class="bk" alt="" aria-hidden="true"><img class="fr" alt=""><canvas width="96" height="60"></canvas><i class="new" id="rN">NEW</i><span class="cap"><b id="rTi"></b><span id="rL"></span></span><span class="more">눌러서 더 보기</span></button><button class="btn arr" id="rX" aria-label="다음 페어">▶</button></div><div class="dots" id="dots"></div></div></section></div>
 <div class="ov sy" id="sy" role="dialog" aria-modal="true" aria-labelledby="sT"><section class="win sys" id="sys"><h2 id="sBar"><span id="sT"></span><button class="btn x" id="sX">닫기</button></h2>
  <div class="sg"><div><button class="wide" id="sW" aria-label="그림 크게 보기"><img class="bk" alt="" aria-hidden="true"><img class="fr" alt=""><canvas width="96" height="60"></canvas><span class="more">크게 보기</span></button><div class="th" id="sH"></div></div>
@@ -186,42 +190,53 @@ html,body,.ov{cursor:var(--c-arrow)}button,a,.lb,.lb *,.lcd canvas,.start,#esc,i
 <script>
 /* ───────── 캐릭터 목록 ─────────
    새 캐릭터는 { } 한 덩어리를 복사해서 추가하세요. 도감 칸은 자동으로 늘어나요.
-   name 이름 / info 설명 / image 그림 주소(없으면 "") / prompt 프롬프트
+   name 이름 / info 설명 / image 그림 주소(없으면 "") / prompt 프롬프트 (외형)
+   label / alts  버전이 여러 개일 때. label은 기본 버전 이름, alts는 다른 버전 목록
+     예) "label": "두건 O", "alts": [{ "label": "두건 X", "image": "주소", "prompt": "프롬프트" }]
+   outfit 복장 프롬프트. 적으면 외형 / 복장으로 나뉘어서 따로 복사할 수 있어요. 필요 없으면 줄째로 빼도 돼요
    added 올린 날짜 "2026-12-22" 처럼 적으면 NEW 표시가 붙고, 아래 날수가 지나면 저절로 떨어져요. 안 붙이려면 "" */
 const NEW_DAYS = 14;
 const DATA = [
   {
     "name": "로넌",
     "info": "《로넌 피츠제럴드 / Ronan Fitzgerald》男 · 28age · 182cm",
-    "image": "https://i.imgur.com/6FWaGLT.png",
+    "image": "https://i.imgur.com/4IIIe9j.png",
     "prompt": "*감은 눈을 원하면 마지막 black eyes를 지워주세요* 1boy, solo, male focus, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1.4::red hair::, 1.4::straight hair::, 1.2::sleek hair::, 1.3::smooth hair::, 1.1::flat hair::, neat hair, 1.3::short hair::, -1.5::flyaway hair::, -1.5::hair strands::, -1.4::ahoge::, -1.4::messy hair::, -1.4::floating hair::, -1.3::spiked hair::, -1.3::choppy bangs::, -1.3::wind::, -1.2::hair intakes::, -1.2::antenna hair::, -1.2::voluminous hair::, -1.2::layered hair::,  1.4::hair reaching the neck::, 1.3::hair above the shoulders::, 1.2::bangs::, 1.2::bangs at eye level::, 1.2::male hairstyle::, hair between eyes, hair over ears, 1.5::smiling closed eyes::, 1.5::happy closed eyes::, 1.4::crescent eyes::, 1.4::upturned closed eyes::, 1.3::arched eyelids::, 1.3::smiling eyelids::, 1.3::sharp upturned eyes::, 1.2::snake-like eyes::, no highlights, 0.9::cat mouth::, smile, black eyes",
     "added": ""
   },
   {
     "name": "카이",
     "info": "《카이 볼프 / Kai Wolf》男 · 28age · 185cm",
-    "image": "https://i.imgur.com/b8FWGJj.png",
+    "image": "https://i.imgur.com/PjTXRAH.png",
     "prompt": "1boy, solo, male focus, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper,  black hair, 1.4::center part::, 1.3::parted bangs::, 1.4::messy hair::, 1.3::layered hair::, 1.3::choppy hair ends::, 1.2::hair reaching the neck::, 1.2::flyaway hair strands::, 1.2::hair falling over face::, hair between eyes, 1.5::hot pink eyes::, 1.3::vivid magenta eyes::, 1.4::droopy eyes::, 1.4::narrowed eyes::, 1.3::half-closed eyes::, 1.4::v-shaped eyebrows::, 1.2::angry eyebrows::,  1.3::narrowed eyes::,  1.3::smug expression::, 1.4::lightly tanned skin::, 1.2::healthy skin tone::, sharp jawline,",
     "added": ""
   },
   {
     "name": "레프",
     "info": "《레프 소콜로프 / Лев Соколов》男 · 29age · 187cm",
-    "image": "https://i.imgur.com/nrtyp64.png",
+    "image": "https://i.imgur.com/sxLYhhL.png",
     "prompt": "1boy, solo, male focus, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1.4::white hair::, short hair, messy hair, 1.3::hair between eyes::, long bangs, bangs over eyes, spiked hair, hair strands, undercut, 1.3::yellow eyes::, 1.2::pale yellow eyes::, bright eyes, half-closed eyes, narrow eyes, sharp eyes, mature male, sharp jawline, thin lips",
     "added": ""
   },
   {
     "name": "히가 진",
     "info": "《히가 진 / 比嘉 迅》男 · 32age · 188cm",
-    "image": "https://i.imgur.com/ZXu8upL.png",
-    "prompt": "1boy, solo, male focus, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1.3::tan skin::, mature male, brown eyes, 1.3::half-closed eyes::, no eyebrows, 1.2::decadent::, expressionless, 1.3::dark blue hair::, 1.4::long hair::, 1.3::straight hair::, 1.3::no bangs::, 1.5::hair fully tucked under bandana::, 1.4::hair contained under bandana::, 1.4::no hair on forehead::, 1.3::clear forehead under bandana::, 1.3::hair only emerging from behind bandana::, few loose strands behind head, 1.3::mostly loose hair::, 1.3::few thin braids::, 1.5::black bandana::, 1.5::bandana covering head::, 1.4::bandana covering forehead::, 1.4::bandana covering eyebrows::, low bandana, 1.4::bandana knot::, 1.3::bandana tails::, plain bandana, 1.5::hard shadow::, 1.3::shadow under bandana::, 1.5::tribal tattoo::, 1.4::blackwork tattoo::, 1.3::bold black tattoo::, 1.3::neck tattoo::, 1.3::chest tattoo::, 1.4::full sleeve tattoo::, both arms tattooed",
-    "added": ""
+    "image": "https://i.imgur.com/XTj9wRA.png",
+    "prompt": "1boy, solo, male focus, adult, handsome, 1.2::tall male::, 1.4::muscular male::, 1.4::broad shoulders::, 1.3::thick neck::, 1.3::thick arms::, 1.3::large pectorals::, 1.2::broad back::, 1.2::thick torso::, 1.2::heavy build::, 1.3::tan skin::, mature male, brown eyes, 1.3::half-closed eyes::, no eyebrows, 1.2::decadent::, expressionless, 1.5::black bandana::, 1.5::bandana covering head::, 1.4::bandana covering forehead::, 1.3::bandana covering eyebrows::, low bandana, 1.3::bandana knot::, 1.3::bandana tails::, 1.3::plain bandana::, 1.2::smooth fabric::, 1.2::dark blue hair::, 1.1::long hair::, straight hair, 1.1::hair behind back::, thin braids, -1.5::bangs::, -1.5::stray hair strands::, -1.4::hair between eyes::, -1.4::hair over headwear::, -1.2::ahoge::, 1.5::hard shadow::, 1.3::shadow under bandana::, 1.5::tribal tattoo::, 1.4::blackwork tattoo::, 1.3::bold black tattoo::, 1.3::neck tattoo::, 1.3::chest tattoo::, 1.4::full sleeve tattoo::, both arms tattooed",
+    "added": "",
+    "label": "두건 O",
+    "alts": [
+      {
+        "label": "두건 X",
+        "image": "https://i.imgur.com/UwyNpC2.jpeg",
+        "prompt": "1boy, solo, male focus, adult, handsome, 1.2::tall male::, 1.4::muscular male::, 1.4::broad shoulders::, 1.3::thick neck::, 1.3::thick arms::, 1.3::large pectorals::, 1.2::broad back::, 1.2::thick torso::, 1.2::heavy build::, 1.3::tan skin::, mature male, brown eyes, 1.3::half-closed eyes::, no eyebrows, 1.2::decadent::, expressionless, 1.3::dark blue hair::, 1.4::long hair::, 1.3::straight hair::, 1.3::no bangs::, 1.3::forehead::, 1.2::hair pulled back::, 1.3::mostly loose hair::, 1.3::few thin braids::, 1.5::hard shadow::, 1.5::tribal tattoo::, 1.4::blackwork tattoo::, 1.3::bold black tattoo::, 1.3::neck tattoo::, 1.3::chest tattoo::, 1.4::full sleeve tattoo::, both arms tattooed"
+      }
+    ]
   },
   {
     "name": "정태웅",
     "info": "《정태웅 / 鄭泰雄》男 · 30age · 188cm",
-    "image": "https://i.imgur.com/qEvE7Cg.png",
+    "image": "https://i.imgur.com/rclmUIu.png",
     "prompt": "1boy, solo, male focus, adult, handsome, 1.4::bara::, 1.4::bulky muscular body::, 1.3::broad shoulders::, 1.3::thick neck and arms::, 1.4::large round plump pectorals::, 1.2::adam's apple::, 1.4::short black hair::, 1.5::grown-out buzz cut::, 1.4::short cropped hair about 3cm long::, 1.3::even length all over the head::, 1.3::visible hair texture::, 1.2::slightly bristly short strands on top::, 1.2::natural hairline visible::, -1.3::shaved head::, -1.3::bald::, -1.2::skin fade::, -1.2::bangs::, 1.4::droopy heavy-lidded half-closed eyes::, 1.4::thick straight eyebrows::, 1.5::single small scar cutting vertically through one eyebrow::, -1.4::multiple scars::, -1.3::scar on both eyebrows::, 1.2::square sharp jaw::, 1.1::tan skin::, 1.2::expressionless bored face::",
     "added": ""
   },
@@ -235,23 +250,59 @@ const DATA = [
   {
     "name": "체이스",
     "info": "《체이스 / Chase》男 · 30age · 186cm",
-    "image": "https://i.imgur.com/MGFsZTT.png",
+    "image": "https://i.imgur.com/0govQkR.png",
     "prompt": "1boy, solo, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1.5::slicked-back black hair::, 1.5::black and pure white two-tone hair::, 1.4::white underlayer::, 1.4::layered wolf cut::, long nape, 1.5::narrow upturned monolid eyes::, snake-like eyes, 1.4::black irises, red pupils::, sly gaze, sharp features, black outfit, 1.3::long black pangolin tail::, 1.7::wide flat tail::, 1.5::thin flattened tail::, 1.4::flat silhouette::, 1.3::long tail lying flat on the ground::, 1.4::scales on tail only::, 1.4::overlapping black tail scales::, glossy obsidian-black tail scales, subtle gunmetal highlights, clearly defined scale patterns, tapered tail tip",
     "added": ""
   },
   {
     "name": "금휘",
     "info": "《금휘 / 金輝》男 · ???age · 203cm",
-    "image": "https://i.imgur.com/3st0er6.png",
+    "image": "https://i.imgur.com/GBIdZ6d.png",
     "prompt": "1boy, solo, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1man, solo, 1.3::eastern dragon boy::, 1.3::golden antler-like dragon horns, branching horns::, 1.3::long golden dragon tail, tail with flowing mane::, 1.2::golden scales on cheeks, neck and hands::, 1.2::slit pupils::, golden eyes, sharp eyes, 1.1::claws, clawed fingers::, sharp teeth, 1.4::warm golden blonde hair, honey blonde::, 1.3::very long straight hair, hair reaching below hips, loose hair::, 1.2::loosely swept-back bangs, stray strands over forehead::, 1.2::face-framing sidelocks::, slightly messy hair ends, tall, muscular,\n1.3::black and gold hanfu, wide sleeves, open chest::, 1.1::gold embroidery, cloud patterns::, gold hair ornament, jade pendant, gold earrings,\nconfident expression, smirk, looking at viewer",
     "added": ""
   },
   {
     "name": "베일",
     "info": "《베일 / Vale》男 · ???age · 183cm",
-    "image": "https://i.imgur.com/PNU4f71.png",
+    "image": "https://i.imgur.com/BS4jEq0.png",
     "prompt": "1boy, solo, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1man, solo, dragon boy, 1.3::black horns, multiple horns, large horns curving backward::, 1.4::small horns above ears::, 1.3::short messy grey hair, swept back, loose strands on forehead::, 1.2::yellow eyes::, 0.8::cyan outer iris::, slit pupils, thick eyebrows, 1.1::white scales on one cheek::, 1.3::folded dragon wings, cream membrane::, 1.3::long dragon tail, black and cream::, tall, muscular, 1.3::black turtleneck, short sleeves::, 1.2::black wide-leg pants::, black shoes, expressionless, hands in pockets, muted colors",
     "added": ""
+  },
+  {
+    "name": "코비",
+    "info": "《코비 / Kobi》男 · 22age · 169cm",
+    "image": "https://i.imgur.com/HPQNIAs.png",
+    "prompt": "1boy, solo, 1.5::fennec fox boy::, 1.5::short fluffy cream beige hair::, 1.3::soft messy bangs::, 1.3::light beige eyebrows::, 1.5::large amber eyes::, 1.3::round pupils::, 1.3::slightly droopy gentle eyes::, 1.3::warm sun-kissed skin::, 1.6::huge fennec fox ears much larger than the head::, 1.4::cream ears with white fluffy inner fur::, 1.4::fluffy cream fox tail with a dark tip::, -1.3::human ears::, 1.2::slender build::",
+    "added": "2026-12-22"
+  },
+  {
+    "name": "이고르",
+    "info": "《이고르 / Igor》男 · 32age · 191cm",
+    "image": "https://i.imgur.com/8ZsavAm.png",
+    "prompt": "1boy, solo, adult, handsome, {{tall male}}, {{muscular male}}, {{{broad shoulders}}}, wide shoulders,  thick neck, thick arms, v-taper, 1.5::white hair::, 1.5::shoulder-length shaggy hair::, 1.4::messy layered hair with uneven choppy ends::, 1.4::many thin flyaway strands::, 1.3::volume on top::, 1.6::heavy long bangs covering the left eye completely::, 1.3::loose strands falling over the right eye::, 1.3::pointed hair tips at the shoulders::, -1.3::long hair past the shoulders::, -1.3::neat hair::, 1.6::right eye with a deep crimson red iris and a round black pupil::, 1.6::left eye milky white and clouded with no pupil, hidden under the bangs::, 1.6::burn scar spreading from the left eyebrow over the left eyelid down to the left cheekbone::, 1.4::pinkish rough uneven scarred skin texture::, -1.4::burn scar on the right side of the face::, -1.3::heterochromia with two colored eyes::, 1.2::thin scar on the chin::, 1.3::very pale skin::, 1.3::eerie mysterious aura::",
+    "added": "2026-12-22"
+  },
+  {
+    "name": "미나토",
+    "info": "《사쿠라바 미나토 / 桜庭 湊》男 · 19age · 180cm",
+    "image": "https://i.imgur.com/OpArZpk.png",
+    "prompt": "1boy, solo, male focus, adult, handsome, 1.5::dusty pink hair::, 1.3::muted faded pink tone::, 1.4::short hair::, 1.5::bangs ending just above the eyes::, 1.3::pointed bang tips::, 1.3::short sides with ears visible::, 1.5::black eyes::, 1.3::narrow sharp eyes::, 1.5::dark circles under eyes::, 1.4::mole under eye::, 1.3::pale skin::, 1.2::sharp jawline::, 1.2::slender face::, 1.5::slender lean body::, 1.5::broad shoulders::, 1.5::narrow waist::, 1.3::v-shaped torso::, 1.3::long limbs::, 1.2::lightly toned::, 1.2::tall::",
+    "added": "2026-12-22"
+  },
+  {
+    "name": "하비에르",
+    "info": "《하비에르 카레라 / Javier Carrera》男 · 27age · 187cm",
+    "image": "https://i.imgur.com/rJLyaee.png",
+    "prompt": "boy, adult male, 1.6::handsome young man::, slender, toned, 1.2::tall male, broad shoulders::, thick neck, thick arms, v-taper,\n1.4::dreadlocks::, very long hair, 1.3::cornrows::, 1.2::half updo::, forehead, -3::bangs::,\nblack hair, black eyebrow, 1.3::white streaks::, 1.1::silver hair cuffs::,\n1.3::light tan skin::,\n1.3::golden eyes::, 1.2::sanpaku::, narrow eyes, half-closed eyes, sharp face, smirk,\n1.3::large black cross tattoo, gothic cross, center of chest::,\n1.3::lip ring::, 1.3::multiple earrings::, ear piercing, black nails",
+    "outfit": "1.4::red fur jacket::, 1.2::fluffy fur, faux fur::, 1.3::hip-length jacket::, oversized jacket, hooded jacket, hood down, 1.3::open jacket, no shirt, bare chest::,\n1.2::baggy pants::, black pants, cargo pants, embroidered pants, streetwear,\n1.2::belt::, studded belt, chain belt, wallet chain,\nsilver jewelry, multiple rings, bangles",
+    "added": "2026-12-22"
+  },
+  {
+    "name": "서무영",
+    "info": "《서무영 / 徐無影》男 · 26age · 184cm",
+    "image": "https://i.imgur.com/eMcVPSJ.png",
+    "prompt": "1boy, solo, black hair, 1.5::straight hair::, 1.3::sleek smooth hair texture::, -1.4::wavy hair::, -1.3::curly hair::, 1.6::middle part::, 1.5::hair parted and pushed to both sides::, 1.6::forehead clearly visible::, 1.3::only a few thin strands falling near the temples::, 1.6::medium-length hair reaching the collar::, 1.4::hair covering the ears and the sides of the neck::, 1.3::hair ends resting on the neck::, -1.4::long hair::, -1.3::short hair::, -1.2::hair past the shoulders::, -1.5::slicked back hair::, -1.4::bangs covering the forehead::, 1.5::black eyes::, 1.4::empty lifeless eyes::, 1.3::no highlights in the eyes::, 1.4::calm half-lidded eyes::, 1.3::droopy relaxed gaze::, 1.4::thick straight eyebrows::, 1.3::sharp jawline::, 1.3::long neck::, 1.2::defined collarbones::, 1.3::pale skin::, 1.3::slender toned build::, 1.2::tall::, 1.3::expressionless indifferent face::, small silver hoop earrings",
+    "added": "2026-12-22"
   },
   {
     "name": "???",
@@ -779,7 +830,16 @@ const imgs = DATA.map(c => { const m = new Image(); if (c.image) m.src = c.image
 function face(c, i){ const g = c.getContext('2d'), W = c.width, H = c.height, m = typeof i === 'number' ? imgs[i] : i; const none = () => { grad(g, 0, 0, W, H, ['#FFE9A6','#FFD973']); const r = W * .2, cy = H > W ? H * .42 : H * .4; ell(g, W / 2 - .5, cy + r * 2.5, W * .36, r * 1.5, '#B98238'); R(g, W / 2 - W * .36 + 1, cy + r * 2.5, W * .72 - 2, H, '#B98238'); ell(g, W / 2 - .5, cy, r, r, '#B98238'); spr(g, ['.ccc.','c...c','....c','..cc.','..c..','.....','..c..'], W / 2 - 3, cy - 3.5); }; none();
   const ok = () => { if (!m.naturalWidth) return; const s = m.naturalWidth * .72, h = s * H / W; const t = mk(W * 2, H * 2), q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(m, (m.naturalWidth - s) / 2, m.naturalHeight * .04, s, h, 0, 0, W * 2, H * 2); g.imageSmoothingEnabled = true; g.drawImage(t, 0, 0, W, H); }; if (m.complete) ok(); else m.addEventListener('load', ok); }
 function buildDex(){ const n = Math.max(15, Math.ceil(DATA.length / 5) * 5); for (let i = 0; i < n; i++) { const d = DATA[i], b = document.createElement(d ? 'button' : 'div'); b.className = 'slot' + (d ? '' : ' e'); const c = mk(44, 38); if (d) { face(c, i); b.append(c, d.name); if (isNew(d)) { const n = document.createElement('i'); n.className = 'new'; n.textContent = 'NEW'; b.appendChild(n); } b.onclick = () => { show(i); sfx([880]); if (innerWidth <= 760) $('dN').scrollIntoView({ behavior: 'smooth' }); }; } else { b.append(c, '\u00a0'); } $('bx').appendChild(b); } }
-function show(i){ cur = (i + DATA.length) % DATA.length; const d = DATA[cur]; $('dN').textContent = d.name; $('dT').textContent = d.info; $('pt').value = d.prompt; $('pt').scrollTop = 0; $('cp').textContent = '프롬프트 복사';
+/* 프롬프트 칸: 복장(outfit)이 있는 캐릭터만 외형 / 복장으로 나뉘어요 */
+let pTxt = ['', ''], pIdx = 0;
+function setPart(k){ pIdx = k; $('pt').value = pTxt[k]; $('pt').scrollTop = 0; [...$('pTab').querySelectorAll('[data-part]')].forEach((b, i) => b.setAttribute('aria-pressed', i === k)); $('cp').textContent = cpName(); $('cpA').textContent = '둘 다 복사'; }
+const cpName = () => pTxt[1] ? (pIdx ? '복장 복사' : '외형 복사') : '프롬프트 복사';
+async function copyText(t, b){ let ok = true; try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); b.focus(); } b.textContent = ok ? '복사했어요!' : '직접 선택해 주세요'; sfx([784, 1047]); clearTimeout(b.tm); b.tm = setTimeout(() => { $('cp').textContent = cpName(); $('cpA').textContent = '둘 다 복사'; }, 1600); }
+document.querySelectorAll('[data-me]').forEach(b => { const n = b.textContent, t = [$('meA'), $('meB')].map(x => x.textContent.trim()); b.onclick = async () => { await copyText(b.dataset.me === '2' ? t.map(x => x.replace(/,$/, '')).join(',\n') : t[+b.dataset.me], b); clearTimeout(b.t2); b.t2 = setTimeout(() => { b.textContent = n; }, 1600); }; });
+/* 버전이 여러 개인 캐릭터: alts 에 적은 만큼 버튼이 생겨요 */
+let shown = DATA[0];
+function show(i, v = 0){ cur = (i + DATA.length) % DATA.length; const o = DATA[cur], al = o.alts || [], d = shown = v ? { ...o, ...al[v - 1] } : o;
+  $('ver').hidden = !al.length; $('ver').replaceChildren(...(al.length ? [o, ...al] : []).map((x, k) => { const b = document.createElement('button'); b.className = 'btn cp'; b.textContent = x.label || '버전 ' + (k + 1); b.setAttribute('aria-pressed', k === v); b.onclick = () => { show(cur, k); $('ver').children[k].focus(); sfx([880]); }; return b; })); $('dN').textContent = d.name; $('dT').textContent = d.info; pTxt = [d.prompt, d.outfit || '']; $('pTab').hidden = !d.outfit; setPart(0);
   $('por').classList.toggle('no', !d.image); $('dI').alt = d.name; if (d.image) $('dI').src = d.image; else $('dI').removeAttribute('src'); face($('dC'), cur); [...$('bx').children].forEach((b, k) => k < DATA.length && b.setAttribute('aria-pressed', k === cur)); like(); }
 function like(){ const L = $('like'); L.innerHTML = ''; const v = likes[DATA[cur].name] || 0; for (let i = 1; i <= 5; i++) { const b = document.createElement('button'), c = mk(9, 8); spr(c.getContext('2d'), HEART, 0, 0, false, i <= v ? null : { r: '#E6D3A6', w: '#F3E5C0' }); b.appendChild(c); b.setAttribute('aria-label', `애정도 ${i}`); b.onclick = () => { likes[DATA[cur].name] = v === i ? i - 1 : i; store.set('likes', likes); like(); L.children[i - 1].focus(); sfx([600 + i * 90]); }; L.appendChild(b); } }
 function openDex(){ back = document.activeElement; $('ov').classList.add('on'); show(cur); $('dxX').focus(); sfx([523, 784]); }
@@ -835,11 +895,11 @@ $('kC').onclick = () => { if (!S.on) return wake(); if (pet.st === 'game') { Gm.
 cv.onclick = e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 176, y = (e.clientY - r.top) / r.height * 160; if (busy()) return wheelTap(); if (S.room === 0 && x > 138 && y > 68 && y < 116 && Math.abs(x - pet.x) > 28 && pet.st === 'idle') { pet.goal = 1; pet.wait = 0; pet.tgt = 138; pet.dir = 1; say('운동할까?'); return; } if (menuT > 0 && (y < 24 || y > 136)) { showMenu(); S.sel = Math.min(3, x / 44 | 0) + (y > 136 ? 4 : 0); label(); DO[S.sel](); } else if (Math.abs(x - pet.x) < 32 && y > 70 && y < 136) poke(); else if (menuT <= 0) { showMenu(); label(); sfx([700]); } else if (pet.st === 'idle') { pet.wait = 0; pet.tgt = Math.max(36, Math.min(140, x | 0)); pet.dir = pet.tgt > pet.x ? 1 : -1; } };
 $('snd').onclick = $('mP').onclick = () => { if (!S.on) return wake(); Mus.on ? Mus.stop() : Mus.play(); }; $('mN').onclick = () => { wake(); Mus.skip(); };
 $('mV').oninput = e => { Mus.vol = +e.target.value; store.set('vol', Mus.vol); if (out) out.gain.value = (Mus.vol / 100) ** 1.5 * 2.2; };
-$('dxX').onclick = closeDex; $('dP').onclick = () => show(cur - 1); $('dX').onclick = () => show(cur + 1); $('por').onclick = () => zoom($('por'), DATA[cur]); $('tC').onclick = () => { setView('c'); sfx([780]); }; $('tR').onclick = () => { setView('r'); sfx([880]); }; $('lb').onclick = unzoom;
+$('dxX').onclick = closeDex; $('dP').onclick = () => show(cur - 1); $('dX').onclick = () => show(cur + 1); $('por').onclick = () => zoom($('por'), shown); $('tC').onclick = () => { setView('c'); sfx([780]); }; $('tR').onclick = () => { setView('r'); sfx([880]); }; $('lb').onclick = unzoom;
 $('ov').onclick = e => { if (e.target === $('ov')) closeDex(); };
 $('dI').onerror = () => $('por').classList.add('no');
 { const m = $('pimg'), no = () => m.parentElement.classList.add('no'); m.onerror = no; if (m.complete && !m.naturalWidth) no(); }
-$('cp').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText($('pt').value); } catch (e) { $('pt').select(); ok = document.execCommand('copy'); } $('cp').textContent = ok ? '복사했어요!' : '직접 선택해 주세요'; sfx([784, 1047]); };
+$('cp').onclick = () => copyText($('pt').value, $('cp')); $('cpA').onclick = () => copyText(pTxt.map(t => t.trim().replace(/,$/, '')).join(',\n'), $('cpA')); $('pt').oninput = () => { pTxt[pIdx] = $('pt').value; }; document.querySelectorAll('[data-part]').forEach(b => b.onclick = () => { setPart(+b.dataset.part); sfx([880]); });
 cv.addEventListener('pointerdown', e => { if (pet.st === 'game') { const r = cv.getBoundingClientRect(); Gm.tx = Math.max(12, Math.min(76, (e.clientX - r.left) / r.width * 88)); } });
 addEventListener('keydown', e => { if (busy() && !document.querySelector('.ov.on')) { if (e.key === 'Escape') { pet.st === 'out' ? escCatch() : stopMode(); return; } if (pet.st === 'game' && /Arrow(Left|Right)/.test(e.key)) { Gm.tx = Math.max(12, Math.min(76, pet.x / 2 + (e.key === 'ArrowLeft' ? -12 : 12))); e.preventDefault(); return; } } const dex = $('ov').classList.contains('on'), z = $('lb').classList.contains('on'); if (/TEXTAREA|INPUT/.test(e.target.tagName) && e.key !== 'Escape') return;
   const sy = $('sy').classList.contains('on'); if (e.key === 'Escape') { if (z) unzoom(); else if (sy) closeSys(); else if (dex) closeDex(); else if (document.querySelector('#pv.on,#dv.on,#gv.on')) closeWin(); else if (menuT > 0) $('kC').click(); } else if (z && view === 'r') return; else if (dex && view === 'r' && /Arrow(Left|Right)/.test(e.key)) { const n = e.key === 'ArrowRight' ? 1 : -1; if (sy) { if (pics(RELS[relCur]).length > 1) sysPic(sIdx + n, n); } else if (RELS.length > 1) stepRel(n); } else if (dex && view === 'r') return; else if (z && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { show(cur + (e.key === 'ArrowRight' ? 1 : -1)); if (DATA[cur].image) { $('lI').src = DATA[cur].image; $('lI').alt = DATA[cur].name; } else unzoom(); } else if (dex && e.key === 'ArrowLeft') show(cur - 1); else if (dex && e.key === 'ArrowRight') show(cur + 1); else if (!dex && e.key === 'ArrowRight') $('kA').click(); });
